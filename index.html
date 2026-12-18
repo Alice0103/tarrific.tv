@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f9ef">
 <title>Tarrific — Short-drama advertising</title>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="studio.css">
 <script src="feed.js" defer></script>
+<script src="ui.js" defer></script>
 </head>
 <body>
 <header class="shell top">
@@ -16,24 +18,33 @@
 </header>
 <main>
 <section class="hero shell">
-<div class="hero-copy"><h1>Short dramas.<br><span>Real results.</span></h1></div>
-<div class="gallery" aria-label="Explore campaigns and see an ad placement">
-<a class="tile side left" href="#experience"><img src="media/a2.jpg" alt=""><span class="tile-label">See the placement <b aria-hidden="true">↗</b></span></a>
-<a class="tile near left" href="case-studies/cases/kfc/"><img src="assets/kfc.jpg" alt=""><span class="tile-label">KFC México <b aria-hidden="true">↗</b></span></a>
-<a class="tile near right" href="case-studies/cases/netshoes/"><img src="assets/netshoes.jpg" alt=""><span class="tile-label">Netshoes <b aria-hidden="true">↗</b></span></a>
-<a class="tile side right" href="case-studies/cases/magalu/"><img src="assets/magalu.jpg" alt=""><span class="tile-label">Magalu <b aria-hidden="true">↗</b></span></a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="hero-copy reveal" style="--d:.05s"><h1>Short dramas.<br><span>Real results.</span></h1></div>
+<div class="gallery reveal" style="--d:.14s" aria-label="Explore campaigns and see an ad placement">
+<a class="tile side left" href="#experience"><span class="ph" data-depth="1.7"><img src="media/a2.jpg" alt=""></span><span class="tile-label">See the placement <b aria-hidden="true">↗</b></span></a>
+<a class="tile near left" href="case-studies/cases/kfc/"><span class="ph" data-depth="1"><img src="assets/kfc.jpg" alt=""></span><span class="tile-label">KFC México <b aria-hidden="true">↗</b></span></a>
+<a class="tile near right" href="case-studies/cases/netshoes/"><span class="ph" data-depth="1"><img src="assets/netshoes.jpg" alt=""></span><span class="tile-label">Netshoes <b aria-hidden="true">↗</b></span></a>
+<a class="tile side right" href="case-studies/cases/magalu/"><span class="ph" data-depth="1.7"><img src="assets/magalu.jpg" alt=""></span><span class="tile-label">Magalu <b aria-hidden="true">↗</b></span></a>
 </div>
-<p class="intro">We help brands reach short-drama audiences and turn that attention into orders, app installs and subscriptions.</p>
-<div class="actions"><a class="pill ink" href="#experience">Watch an ad in context <span aria-hidden="true">↓</span></a><a class="pill plain" href="#cases">Explore case studies <span aria-hidden="true">↗</span></a></div>
+<p class="intro reveal" style="--d:.22s">We help brands reach short-drama audiences and turn that attention into orders, app installs and subscriptions.</p>
+<div class="actions reveal" style="--d:.28s"><a class="pill ink" href="#experience">Watch an ad in context <span aria-hidden="true">↓</span></a><a class="pill plain" href="#cases">Explore case studies <span aria-hidden="true">↗</span></a></div>
 </section>
+<div class="marquee" aria-hidden="true">
+<div class="marquee-track">
+<div class="marquee-group"><span>Short drama</span><span>Real results</span><span>In-feed ads</span><span>Brand integration</span><span>App installs</span><span>Subscriptions</span><span>Orders</span></div>
+<div class="marquee-group"><span>Short drama</span><span>Real results</span><span>In-feed ads</span><span>Brand integration</span><span>App installs</span><span>Subscriptions</span><span>Orders</span></div>
+</div>
+</div>
 <section id="experience" class="shell experience" aria-labelledby="experience-title">
-<div class="experience-copy">
+<i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
+<div class="experience-copy reveal" style="--d:.05s">
 <p class="eyebrow">See it in action</p>
 <h2 id="experience-title">From episode<br>to ad.</h2>
 <p>Watch two short-drama clips, then see a real Bingo Blitz ad enter the feed.</p>
 <div class="controls"><button class="pill lime" id="play" type="button">Play the experience <span aria-hidden="true">▶</span></button><button class="quiet" type="button" id="sound" aria-pressed="false">Sound off</button></div>
 </div>
-<div class="stage">
+<div class="stage reveal" style="--d:.16s">
 <div class="phone">
 <div class="screen" id="screen" tabindex="0" role="group" aria-label="Feed preview. Swipe up or use the down arrow key to advance.">
 <div class="track" id="track">
@@ -46,7 +57,7 @@
 </div>
 </div>
 </div>
-<div class="steps" aria-label="Feed stages">
+<div class="steps reveal" style="--d:.26s" aria-label="Feed stages">
 <button type="button" data-step="0" aria-pressed="true"><span>01</span><b>Watch the drama</b><small>A viewer lands on a short episode.</small></button>
 <button type="button" data-step="1" aria-pressed="false"><span>02</span><b>Swipe to the next clip</b><small>The next episode slides into view.</small></button>
 <button type="button" data-step="2" aria-pressed="false"><span>03</span><b>See the ad</b><small>The sponsored creative appears in the feed.</small></button>
@@ -56,11 +67,11 @@
 <p class="demo-note">Simulated feed using original-site drama clips and supplied Bingo Blitz creative. The store screen is a preview.</p>
 </section>
 <section id="cases" class="shell cases">
-<div class="sectionhead"><h2>Selected case studies</h2><a href="case-studies/">All case studies <span aria-hidden="true">↗</span></a></div>
+<div class="sectionhead reveal"><h2>Selected case studies</h2><a href="case-studies/">All case studies <span aria-hidden="true">↗</span></a></div>
 <div class="cards">
-<a class="card" href="case-studies/cases/magalu/"><img class="cover" src="assets/magalu.jpg" alt=""><div><img class="logo" src="assets/magalu.webp" alt="Magalu"><strong>55%</strong><p>of shoppers who reached checkout placed an order in month one.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
-<a class="card" href="case-studies/cases/kfc/"><img class="cover" src="assets/kfc.jpg" alt=""><div><img class="logo" src="assets/kfc.webp" alt="KFC México"><strong>&gt;10×</strong><p>monthly return on ad spend.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
-<a class="card" href="case-studies/cases/netshoes/"><img class="cover" src="assets/netshoes.jpg" alt=""><div><img class="logo" src="assets/netshoes.webp" alt="Netshoes"><strong>&lt;3%</strong><p>day-seven uninstall rate.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
+<a class="card reveal" style="--d:.06s" href="case-studies/cases/magalu/"><img class="cover" src="assets/magalu.jpg" alt=""><div><img class="logo" src="assets/magalu.webp" alt="Magalu"><strong><span class="count" data-count="55" data-suffix="%">55%</span></strong><p>of shoppers who reached checkout placed an order in month one.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
+<a class="card reveal" style="--d:.15s" href="case-studies/cases/kfc/"><img class="cover" src="assets/kfc.jpg" alt=""><div><img class="logo" src="assets/kfc.webp" alt="KFC México"><strong><span class="count" data-count="10" data-prefix="&gt;" data-suffix="×">&gt;10×</span></strong><p>monthly return on ad spend.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
+<a class="card reveal" style="--d:.24s" href="case-studies/cases/netshoes/"><img class="cover" src="assets/netshoes.jpg" alt=""><div><img class="logo" src="assets/netshoes.webp" alt="Netshoes"><strong><span class="count" data-count="3" data-prefix="&lt;" data-suffix="%">&lt;3%</span></strong><p>day-seven uninstall rate.</p><b>Read the case <span aria-hidden="true">↗</span></b></div></a>
 </div>
 </section>
 </main>
