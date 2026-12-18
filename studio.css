@@ -120,3 +120,37 @@ html.js .reveal.reveal-done{transition:none}
 .official-brand{display:inline-flex;align-items:center;background:#171c1a;border-radius:9px;padding:6px 9px;width:142px;flex:none}
 .official-brand img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:710px){.official-brand{width:118px;padding:5px 7px}}
+
+[hidden]{display:none!important}
+
+.ad-modes{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 13px}
+.ad-modes button{border:1px solid #718071;border-radius:24px;padding:7px 10px;background:transparent;color:#e9eee6;font-size:12px;font-weight:700}
+.ad-modes button[aria-pressed=true]{background:#e5efdc;border-color:#e5efdc;color:#1a241a}
+.reward-gate{position:absolute;inset:0;background:#121910bb;display:grid;place-items:center;text-align:center;padding:20px;backdrop-filter:blur(5px)}
+.reward-gate h3{font-size:24px;margin:7px 0}.reward-gate p{font-size:12px;color:#e2e9da;margin-bottom:13px}
+.reward-check{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;background:var(--lime);font:700 24px "DejaVu Sans",sans-serif;margin:0 auto 13px}
+
+
+.ad-modes{gap:7px;margin:4px 0 14px}
+.ad-modes button{
+  --mode-color:#dcf58a;
+  --mode-tint:#c8ed7418;
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;
+  padding:7px 11px;border-color:var(--mode-color);border-radius:9px;
+  background:var(--mode-tint);color:var(--mode-color);
+}
+.ad-modes button[data-mode="non-rewarded"]{
+  --mode-color:#bfdaff;
+  --mode-tint:#bfdaff16;
+}
+.ad-modes button::before{
+  content:"";width:8px;height:8px;flex:none;border-radius:50%;border:1px solid currentColor;
+}
+.ad-modes button[aria-pressed="true"]{
+  background:var(--mode-color);color:#17251c;border-color:var(--mode-color);
+  box-shadow:0 4px 14px #0c13093f;
+}
+.ad-modes button[aria-pressed="true"]::before{
+  width:7px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;border-radius:0;
+  transform:translateY(-1px) rotate(-45deg);
+}

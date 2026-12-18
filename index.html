@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f6f9ef">
 <title>Tarrific — Short-drama advertising</title>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="studio.css?v=2">
-<script src="feed.js?v=2" defer></script>
+<link rel="stylesheet" href="studio.css?v=3">
+<script src="feed.js?v=3" defer></script>
 <script src="ui.js?v=2" defer></script>
 </head>
 <body>
@@ -36,12 +36,15 @@
 <div class="marquee-group"><span>Short drama</span><span>Real results</span><span>In-feed ads</span><span>Brand integration</span><span>App installs</span><span>Subscriptions</span><span>Orders</span></div>
 </div>
 </div>
-<section id="experience" class="shell experience" aria-labelledby="experience-title">
-<i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
+<section id="experience" class="shell experience" aria-labelledby="experience-title"><i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
 <div class="experience-copy reveal" style="--d:.05s">
 <p class="eyebrow">See it in action</p>
 <h2 id="experience-title">From episode<br>to ad.</h2>
-<p>Watch two short-drama clips, then see a real Bingo Blitz ad enter the feed.</p>
+<div class="ad-modes" role="group" aria-label="Ad experience">
+<button type="button" data-mode="rewarded" aria-pressed="true">Rewarded Ads</button>
+<button type="button" data-mode="non-rewarded" aria-pressed="false">Non-rewarded Ads</button>
+</div>
+<p id="mode-description">Watch an ad to unlock the next episode.</p>
 <div class="controls"><button class="pill lime" id="play" type="button">Play the experience <span aria-hidden="true">▶</span></button><button class="quiet" type="button" id="sound" aria-pressed="false">Sound off</button></div>
 </div>
 <div class="stage reveal" style="--d:.16s">
@@ -49,22 +52,22 @@
 <div class="screen" id="screen" tabindex="0" role="group" aria-label="Feed preview. Swipe up or use the down arrow key to advance.">
 <div class="track" id="track">
 <div class="frame"><video muted playsinline preload="metadata" poster="media/a1.jpg" src="media/a1.mp4"></video><div class="phone-tag">Short drama</div><div class="phone-text">Episode 01</div></div>
-<div class="frame"><video muted playsinline preload="metadata" poster="media/a2.jpg" src="media/a2.mp4"></video><div class="phone-tag">Short drama</div><div class="phone-text">Episode 02</div></div>
+<div class="frame"><video muted playsinline preload="metadata" poster="media/a2.jpg" src="media/a2.mp4"></video><div class="phone-tag">Short drama</div><div class="phone-text">Episode 02</div><div class="reward-gate" id="reward-gate" hidden><div><span class="eyebrow">Episode 02</span><h3>Next episode locked</h3><p>Watch the full ad to unlock it.</p><button type="button" class="pill lime" id="watch-ad" tabindex="-1">Watch ad</button></div></div></div>
 <div class="frame"><video muted playsinline preload="metadata" poster="media/bingo.jpg" src="media/bingo-blitz.mp4"></video><div class="phone-tag sponsor">Sponsored</div><button type="button" class="tap" id="ad-cta" aria-label="Preview where the Get button leads" tabindex="-1"></button></div>
-<div class="frame destination"><div class="destination-inner"><span class="eyebrow">Destination preview</span><div class="appicon" aria-hidden="true"></div><h3>Bingo Blitz</h3><p>App Store listing</p><span class="store-label">App install destination</span></div></div>
+<div class="frame destination"><div class="destination-inner" id="destination-preview"><span class="eyebrow">Destination preview</span><div class="appicon" aria-hidden="true"></div><h3>Bingo Blitz</h3><p>App Store listing</p><span class="store-label">App install destination</span></div><div class="destination-inner" id="reward-preview" hidden><span class="reward-check" aria-hidden="true">✓</span><h3>Episode unlocked</h3><p id="reward-outcome-description">You watched the full ad.</p><button type="button" class="pill ink" id="play-unlocked" tabindex="-1">Play episode 02</button></div></div>
 </div>
 <div class="position" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 </div>
 </div>
-<div class="steps reveal" style="--d:.26s" aria-label="Feed stages">
+<div class="steps reveal" style="--d:.26s" aria-label="Feed stages"><p class="demo-note" style="text-align:left;padding:0">Select any step to preview it.</p>
 <button type="button" data-step="0" aria-pressed="true"><span>01</span><b>Watch the drama</b><small>A viewer lands on a short episode.</small></button>
 <button type="button" data-step="1" aria-pressed="false"><span>02</span><b>Swipe to the next clip</b><small>The next episode slides into view.</small></button>
 <button type="button" data-step="2" aria-pressed="false"><span>03</span><b>See the ad</b><small>The sponsored creative appears in the feed.</small></button>
 <button type="button" data-step="3" aria-pressed="false"><span>04</span><b>Preview the destination</b><small>See where the in-ad Get button can lead.</small></button>
 <p id="feed-status" role="status" aria-live="polite">Swipe the phone or select a step.</p>
 </div>
-<p class="demo-note">Simulated feed using original-site drama clips and supplied Bingo Blitz creative. The store screen is a preview.</p>
+<p class="demo-note" id="experience-note">Simulated placement with supplied Bingo Blitz creative. Install-based episode rewards are a separate example.</p>
 </section>
 <section id="cases" class="shell cases">
 <div class="sectionhead reveal"><h2>Selected case studies</h2><a href="case-studies/">All case studies <span aria-hidden="true">↗</span></a></div>
