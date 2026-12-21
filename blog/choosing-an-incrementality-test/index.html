@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Incrementality without the guesswork: choosing the right lift test | Tarrific</title><link rel="stylesheet" href="../../case-studies/assets/style.css?v=blue26"><link rel="stylesheet" href="../../footer.css?v=blue26"><link rel="stylesheet" href="../../library/read.css?v=blue26"><link rel="stylesheet" href="../../palette.css?v=blue26"></head><body class="theme-mint library"><header class="dark wall violet-banner"><nav class="wrap" aria-label="Main navigation"><a class="brand official-brand" href="../../" aria-label="Tarrific home"><img src="../../case-studies/assets/brand.png" alt="Tarrific.tv"></a><div class="navlinks"><a href="../../case-studies/solutions/">Solutions</a><a href="../../case-studies/">Case Studies</a><a href="../../about/">About Us</a></div><a class="btn" href="../../signup/">Book a demo <i class="arr" aria-hidden="true"></i></a></nav><div class="mast wrap"><div><a class="go" href="../../blog/">← Blog</a><header class="article-hero"><div class="">
+
+<span class="eyebrow">Measurement</span>
+<h1>Incrementality without the guesswork: choosing the right lift test</h1>
+<p class="lead">Holdouts, ghost bids and geo experiments answer different questions. Start with the business decision, then choose the design.</p>
+<div class="meta"><span>tarrific.tv team</span><span class="dot"></span><time datetime="2026-07-08">July 8, 2026</time><span class="dot"></span><span>5 min read</span></div>
+</div></header></div></div></header><main class="paper wrap reading"><div>
+<div class="article-layout" id="article">
+<article class="article-body"><p class="opening">Attribution tells you which campaign received credit. Incrementality asks the harder question: what would have happened if the campaign had not run?</p>
+<p>That counterfactual cannot be observed directly. It has to be estimated from a control group or comparison market. The quality of the answer depends less on choosing the most sophisticated method and more on matching the test design to the decision the business needs to make.</p>
+<h2 id="question">Start with the decision, not the method</h2>
+<p>“Is this campaign incremental?” is too broad to design a useful test. A growth team may actually need to decide whether to increase budget, enter a market, keep a retargeting tactic, change a bid strategy or compare the lift of two supply packages.</p>
+<p>Write the decision before the experiment:</p>
+<div class="content-card-grid"><div class="formula"><b>Decision statement</b><code>If measured lift clears [threshold], we will [specific action].</code></div></div>
+<p>This statement forces clarity on the outcome, population, time window and minimum useful effect. It also prevents a common failure mode: running a test, seeing a noisy result and inventing the decision rule afterward.</p>
+<div class="pullquote">A lift test is valuable only when its result can change a real allocation decision.</div>
+<h2 id="methods">The three core methods</h2>
+<h3>User-level holdouts</h3>
+<p>Eligible users are randomly assigned to treatment and control. The treatment group can receive the campaign; the control group is intentionally withheld. Randomization makes the groups comparable in expectation, so the difference in outcomes estimates incremental lift.</p>
+<p>User holdouts are intuitive and often precise when identity and eligibility can be managed consistently. They become harder when users move across devices, when exposure happens through several uncoordinated channels or when withholding at the user level is not operationally possible.</p>
+<h3>Ghost-bid experiments</h3>
+<p>A ghost-bid design creates a control from auction opportunities the campaign was eligible to win, then withholds delivery for the control assignment. Because treatment and control originate from comparable auction opportunities, the method can reduce bias created by comparing reached users with everyone else.</p>
+<p>The design requires platform support and careful handling of auction eligibility, assignment and downstream matching. It is useful when the question sits close to the media-buying mechanism itself.</p>
+<h3>Geo experiments</h3>
+<p>Geographic markets are assigned different media pressure, and outcomes are compared against matched or modeled controls. Geo tests can capture cross-device and cross-channel effects without requiring user-level identity.</p>
+<p>The tradeoff is sample size: there are fewer geographies than users, markets differ, and spillover can weaken the contrast. Strong pre-period matching and stable market definitions matter.</p>
+<div aria-label="Comparison of incrementality test methods" class="metric-table editable-table" role="table">
+<div class="metric-row head" role="row"><div role="columnheader">Method</div><div role="columnheader">Strong fit</div><div role="columnheader">Watch for</div></div>
+<div class="metric-row" role="row"><div class="window" role="cell">Holdout</div><div role="cell">Stable user assignment and frequent outcomes</div><div role="cell">Identity gaps, leakage, cross-channel exposure</div></div>
+<div class="metric-row" role="row"><div class="window" role="cell">Ghost bid</div><div role="cell">Auction-level media questions</div><div role="cell">Platform support and implementation integrity</div></div>
+<div class="metric-row" role="row"><div class="window" role="cell">Geo test</div><div role="cell">Market launches and cross-device effects</div><div role="cell">Few units, spillover and market imbalance</div></div>
+</div>
+<h2 id="choose">A practical way to choose</h2>
+<div class="decision-tree">
+<div class="decision-row"><p>Can eligible users be assigned and withheld reliably?</p><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" width="20"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><b>User holdout</b></div>
+<div class="decision-row"><p>Is the decision specifically about auction-driven delivery?</p><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" width="20"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><b>Ghost bid</b></div>
+<div class="decision-row"><p>Do you need cross-device or market-level lift?</p><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" width="20"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><b>Geo test</b></div>
+</div>
+<p>These are not absolute rules. A team may use more than one method over time: user holdouts for always-on monitoring, then a geo experiment to validate total market lift. The methods should triangulate the same business reality, even though the measured populations differ.</p>
+<h2 id="design">Five design choices that protect the result</h2>
+<ol>
+<li><strong>Pre-register the outcome.</strong> Choose the primary success event and analysis window before looking at results.</li>
+<li><strong>Estimate power.</strong> Use baseline conversion, expected effect and available population to determine whether the test can answer the question.</li>
+<li><strong>Protect assignment.</strong> Keep users or markets in their assigned group and measure contamination where possible.</li>
+<li><strong>Hold other changes steady.</strong> Promotions, product releases and channel shifts can overwhelm the effect being tested.</li>
+<li><strong>Use one decision window.</strong> Avoid checking repeatedly and stopping only when the result looks favorable.</li>
+</ol>
+<p>The control group has an opportunity cost because some media is withheld. That cost should be sized deliberately. A tiny holdout may produce an inconclusive answer; an unnecessarily large one gives up more short-term outcomes than the learning requires.</p>
+<h2 id="read">Read lift, uncertainty and economics together</h2>
+<p>A result should report more than a single lift percentage. At minimum, pair the estimated effect with its uncertainty, the size of the exposed population and the economics of the decision.</p>
+<div class="framework">
+<div class="framework-card"><div class="n">01</div><b>Effect</b><span>What is the estimated incremental difference between treatment and control?</span></div>
+<div class="framework-card"><div class="n">02</div><b>Uncertainty</b><span>What range of effects remains plausible given the data and design?</span></div>
+<div class="framework-card"><div class="n">03</div><b>Economics</b><span>Does incremental value exceed the cost at the scale you plan to buy?</span></div>
+</div>
+<p>An inconclusive result does not necessarily mean zero lift. It may mean the test was underpowered, the outcome was too rare, the run was too short or the groups were contaminated. Diagnose the design before turning statistical uncertainty into a business conclusion.</p>
+<p>Likewise, statistical evidence is not the same as economic importance. A precisely measured small effect can still be unprofitable; a promising larger effect may justify another test before scale.</p>
+<h2 id="checklist">Incrementality launch checklist</h2>
+<ul class="checklist">
+<li><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" width="18"><path d="m5 12 4 4L19 6"></path></svg><span>Write the budget or product decision the test will inform.</span></li>
+<li><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" width="18"><path d="m5 12 4 4L19 6"></path></svg><span>Choose the unit of assignment: user, auction opportunity or geography.</span></li>
+<li><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" width="18"><path d="m5 12 4 4L19 6"></path></svg><span>Define the primary outcome, window and minimum useful effect.</span></li>
+<li><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" width="18"><path d="m5 12 4 4L19 6"></path></svg><span>Check baseline balance and document possible contamination.</span></li>
+<li><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2.2" width="18"><path d="m5 12 4 4L19 6"></path></svg><span>Agree on the action for positive, negative and inconclusive results.</span></li>
+</ul>
+<p>Incrementality is not a ceremonial validation step after attribution. It is a way to make budget decisions against a credible alternative reality. Choose the design that matches your control surface, protect the experiment and read the result in business terms.</p>
+<div class="article-note">This article provides a general experimental design framework. Sample-size planning, statistical analysis and privacy requirements should be adapted to the advertiser’s data, market and decision context.</div>
+<div class="author-card"><div aria-hidden="true" class="author-mark"><img alt="" src="../../library/logo-icon.png"/></div><div><b>tarrific.tv team</b><p>Building the performance buying layer for short-drama inventory.</p></div></div></article>
+</div>
+<section class="final-cta"><div class=""><h2>Ready to turn attention into <span class="hl">measurable growth?</span></h2><p>See how tarrific.tv brings transparent short-drama supply and outcome bidding into one buy.</p><a class="btn btn-primary" href="../../signup/">Book a demo →</a></div></section>
+</div></main><footer id="footer" class="ttv-footer"><div class="wrap">
+  <div class="ttv-footer-grid">
+    <div class="ttv-footer-brand">
+      <a class="ttv-footer-logo" href="../.././" aria-label="tarrific.tv home"><img src="../../assets/brand.png" alt="tarrific.tv"></a>
+      <p class="ttv-footer-about">A performance DSP purpose-built for advertisers buying short-drama inventory, with transparent access and optimization toward measurable growth.</p>
+      <div class="ttv-social-connect"><span class="ttv-social-label">Follow tarrific</span><div class="ttv-social-links" aria-label="Social media">
+        <a class="ttv-social-link youtube" href="https://www.youtube.com/channel/UCXGtHP5fZMtePvOIg_UpVBw" target="_blank" rel="noopener noreferrer" aria-label="tarrific on YouTube"><span class="ttv-youtube-icon" aria-hidden="true"></span><span>YouTube</span></a>
+        <a class="ttv-social-link linkedin" href="https://www.linkedin.com/company/133425113" target="_blank" rel="noopener noreferrer" aria-label="tarrific on LinkedIn"><span class="ttv-linkedin-icon" aria-hidden="true">in</span><span>LinkedIn</span></a>
+      </div></div>
+    </div>
+    <div class="ttv-footer-col"><h4>Platform</h4><a href="../../#why">Overview</a><a href="../../#inventory">Inventory</a><a href="../../#targeting">Targeting</a><a href="../../incrementality/">Measurement</a></div>
+    <div class="ttv-footer-col"><h4>Explore</h4><a href="../../case-studies/solutions/">Solutions</a><a href="../../case-studies/">Case studies</a><a href="../../resources/">Resources</a><a href="../../brand-story/">Brand Story</a><a href="../../blog/">Blog</a><a href="../../events/">Events</a></div>
+    <div class="ttv-footer-col"><h4>Company</h4><a href="../../about/">About</a><a href="../../about/#join-us">Careers</a><a href="../../privacy/">Privacy policy</a><a href="../../signup/">Book a demo</a><a href="https://ads.tarrific.tv/" target="_blank" rel="noopener noreferrer">Get started</a><a href="../../terms-of-use/">Terms of use</a></div>
+  </div>
+  <div class="ttv-footer-bottom"><span class="ttv-footer-copy">&copy; 2026 tarrific.tv. All rights reserved.</span><span>The short-drama DSP.</span></div>
+</div></footer><script src="../../library/read.js"></script></body></html>

@@ -1,194 +1,99 @@
-const screen = document.querySelector('#screen');
-const track = document.querySelector('#track');
-const videos = [...track.querySelectorAll('video')];
-const frames = [...track.children];
-const buttons = [...document.querySelectorAll('[data-step]')];
-const modes = [...document.querySelectorAll('[data-mode]')];
-const dots = [...document.querySelectorAll('.position i')];
-const play = document.querySelector('#play');
-const sound = document.querySelector('#sound');
-const status = document.querySelector('#feed-status');
-const adButton = document.querySelector('#ad-cta');
-const watchAd = document.querySelector('#watch-ad');
-const playUnlocked = document.querySelector('#play-unlocked');
-const steps = {
-  rewarded: [
-    ['Watch the drama','Start the first episode.'],
-    ['Reach the next episode','Choose to watch an ad to unlock it.'],
-    ['Watch the full ad','The next episode unlocks when the ad finishes.'],
-    ['Play the unlocked episode','Continue watching after earning the reward.']
-  ],
-  'non-rewarded': [
-    ['Watch the drama','Start the first episode.'],
-    ['Swipe to the next clip','The next episode slides into view.'],
-    ['See the ad','A sponsored ad appears in the feed.'],
-    ['Preview the destination','Tap Get to see a simulated App Store destination.']
-  ]
-};
-let mode, index, unlocked, started, playing, previewing;
-let muted = true;
-let generation = 0;
-let pointerStart = null;
-let lastWheel = 0;
-const isRewarded = () => mode === 'rewarded';
-const isLocked = () => isRewarded() && index === 1 && !unlocked && !previewing;
-
-function render() {
-  track.style.transform = 'translateY(' + (-100 * index) + '%)';
-  frames.forEach((frame,i) => frame.setAttribute('aria-hidden', String(i !== index)));
-  document.querySelector('#reward-gate').hidden = !isLocked();
-  document.querySelector('#destination-preview').hidden = isRewarded();
-  document.querySelector('#reward-preview').hidden = !isRewarded();
-  adButton.hidden = isRewarded();
-  adButton.tabIndex = !isRewarded() && index === 2 ? 0 : -1;
-  watchAd.tabIndex = isLocked() ? 0 : -1;
-  playUnlocked.tabIndex = isRewarded() && index === 3 && (unlocked || previewing) ? 0 : -1;
-  document.querySelector('#reward-outcome-description').textContent = previewing
-    ? 'Preview of the reward after ad completion.'
-    : 'You watched the full ad.';
-  buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
-  dots.forEach((dot,i) => dot.classList.toggle('on', i === index));
-  play.textContent = playing ? 'Pause Ⅱ' : !started ? 'Play the experience ▶' :
-    isLocked() ? 'Watch ad ▶' : index === 3 || videos[index].ended ? 'Replay experience ▶' : 'Resume ▶';
+(()=>{
+const root=document.querySelector('#experience'), $=s=>root.querySelector(s)
+const channels=[...root.querySelectorAll('.channels button')]
+const formats=[
+ ['phone','Mobile app','From episode to install.',[
+ ['episode','Watch a short drama','The viewer reaches the end of an episode.',3],
+ ['swipe','Swipe to continue','Another episode starts in the feed.',3],
+ ['ad','See the in-feed ad','OrbitTail appears as a sponsored video.',8],
+ ['store','Visit the app store','The viewer taps Play Free to get the game.',4]]],
+ ['phone','Mobile app · Offerwall','Discover a game. Earn viewing time.',[
+ ['library','Open the drama app','Browse short dramas, then open the Rewards tab.',3],
+ ['offers','Find Apps and Games','Scroll through Rewards and choose a game offer.',5],
+ ['offer-detail','Review the reward rules','Check the task, daily rewards and Download Now.',6],
+ ['install','Download the game','Continue to the store to install OrbitTail.',3],
+ ['task','Complete the game task','Illustration · collect 100 in-game coins.',5],
+ ['reward','Return and claim coins','Illustration · return to Rewards and claim a daily reward.',4],
+ ['unlock','Keep watching','Illustration · use the reward to unlock an episode.',4]]],
+ ['laptop','Desktop browser','From a video ad to a website.',[
+ ['episode','Watch in a browser','A short drama plays on a laptop.',3],
+ ['ad','See the video ad','A display panel invites the viewer to try OrbitTail.',8],
+ ['site','Visit the landing page','The ad opens the game’s website.',3],
+ ['joined','Sign up on the web','A visitor joins the playtest from the browser.',4]]],
+ ['tv','Connected TV · Concept','Three ways to reach TV viewers.',[
+ ['launch','App launch','A full-screen ad appears as the streaming app opens.',5],
+ ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',6],
+ ['break','Between episodes','A video ad plays after one episode ends and before the next begins.',14]]]
+]
+let channel=0,index=0,elapsed=0,manual=false,visible=false,last=performance.now()
+const fox='<img class="mascot" src="media/fox.png" alt="">'
+const clip=(name,cl='')=>'<video class="'+cl+'" muted playsinline loop preload="auto" src="media/'+name+'.mp4"></video>'
+const panel=(title,copy,cta)=>'<div class="sheet">'+fox+'<strong>'+title+'</strong><span>'+copy+'</span><b>'+cta+'</b></div>'
+function tvMoment(phase){
+ if(phase==='spot')return '<div class="tv-spot" data-phase="spot">'+clip('orbit')+'<div><strong>ORBITTAIL</strong><img src="media/scan.png?v=public-download" alt="Scan for the OrbitTail download demo"><span>Scan for the demo</span></div><small>Ad · <span id="tv-time">8</span>s</small></div>'
+ const next=phase==='next'
+ return '<div data-phase="'+phase+'" class="tv-episode">'+clip(next?'a2':'a1','drama')+'<span>Episode '+(next?'02':'01')+'</span><i></i></div>'
 }
+function render(){
+ const [kind,,,rows]=formats[channel], [scene]=rows[index],wide=kind!=='phone',screen=$('.display')
+ const drama=clip(['unlock','swipe','second'].includes(scene)?'a2':'a1','drama')
+ let html=drama+'<span class="ep">Episode '+(['unlock','swipe','second'].includes(scene)?'02':'01')+'</span>'
+ if(scene==='lock')html+= '<div class="paygate">Episode 02 · Locked<b>Earn 30 coins</b></div>'
 
-function pause() {
-  generation++;
-  playing = false;
-  videos.forEach(video => video.pause());
-  render();
+ const nav='<div class="ow-nav"><span>⌂<small>Home</small></span><span>▷<small>For You</small></span><span>▤<small>My List</small></span><span class="'+(scene==='offers'?'selected':'')+'">★<small>Rewards</small></span><span>○<small>Profile</small></span></div>'
+ if(scene==='library')html='<div class="ow-library"><header>HOT <span>NEW　 RANKING</span></header><div class="ow-posters">'+Array.from({length:9},(_,i)=>'<div><img src="media/drama-'+i+'.webp" alt=""><small>Short drama · '+(i+1)+'</small></div>').join('')+'</div>'+nav+'</div>'
+ if(scene==='offers')html='<div class="ow-rewards"><h4>Rewards</h4><div class="ow-scroll"><div class="ow-daily">Daily rewards<span>★　★　★　★　★　★　★</span></div>'+[['30','Add a series to My List'],['500','Watch a full drama'],['50','Login rewards'],['30','Turn on notifications'],['15','Follow us on YouTube'],['1000','Claim Free Rewards Fast']].map(([n,t])=>'<div class="ow-row"><div><b>● '+n+'</b><span>'+t+'</span></div><i>Go</i></div>').join('')+'<div class="ow-apps"><h4>Apps and Games</h4><div><img src="media/fox.png" alt=""><span>OrbitTail<small>View offer →</small></span></div></div></div>'+nav+'</div>'
+ if(scene==='offer-detail')html='<div class="ow-detail"><div class="ow-banner">'+fox+'<strong>OrbitTail</strong></div><div class="ow-detail-scroll"><div class="ow-rule"><h4>Rewards · ● 510 Total</h4><div class="ow-three"><span>↓<small>Download<br>from the drama app</small></span><span>▤<small>Collect 100<br>in-game coins</small></span><span>★<small>Claim your<br>reward</small></span></div><div class="ow-days">'+[50,50,80,60,60,60,150].map((n,i)=>'<span>+'+n+'<i>★</i><small>Day '+(i+1)+'</small></span>').join('')+'</div><b class="ow-download">Download Now</b></div><p>Catch stars and explore the galaxy with OrbitTail.</p><img class="ow-game-shot" src="case-studies/assets/orbit.jpg" alt="OrbitTail demo"><h4>More Apps and Games</h4></div><span class="ow-illustrative">Fictional game · illustrated offer</span></div>'
+ if(scene==='install'||scene==='store')html=panel('OrbitTail','Arcade · Free',scene==='install'?'Installing…':'Get')
+ if(scene==='ad'||scene==='task')html=clip('orbit')+(wide?'<div class="companion"><strong>OrbitTail</strong>Catch three stars!<b>'+(kind==='tv'?'Coming up · QR demo':'Visit website ↗')+'</b></div>':'')+'<span class="ep">'+(scene==='task'?'Mission · Collect 3 stars':'Sponsored')+'</span>'
+ if(scene==='task')html='<div class="ow-task">'+fox+'<strong>COIN MISSION</strong><span>Collect 100 coins</span><div class="ow-coin-field">'+Array.from({length:8},(_,i)=>'<i style="--i:'+i+'">●</i>').join('')+'</div><b><span id="ow-count">0</span> / 100</b><small>Illustrated gameplay</small></div>'
+ if(scene==='reward')html='<div class="sheet"><i class="gold">★</i><strong>Daily reward ready</strong><span>Day 1 · +50 coins</span><b>Claim reward</b><small>Illustrated reward flow</small></div>'
+ if(scene==='unlock')html+='<div class="toast">Reward applied · Episode unlocked</div>'
+ if(scene==='site'||scene==='joined')html=panel('OrbitTail',scene==='site'?'Join the playtest':'You’re on the list!',scene==='site'?'Sign up':'Registration complete ✓')
+ if(scene==='site')html=html.replace('<b>Sign up','<span class="maildemo">viewer@example.com</span><b>Sign up')
+ if(scene==='launch')html='<div class="tv-splash"><span>Sponsored</span><strong>ORBITTAIL</strong><p>Catch stars. Explore the galaxy.</p><i></i></div>'
+ if(scene==='tvhome')html='<div class="tv-menu"><header><span>▶ DRAMA</span> <em>Home</em> Series　 My List　 Search</header><div class="tv-feature"><small>Sponsored</small><strong>ORBITTAIL</strong><span>Explore the galaxy　›</span></div><p>Continue watching</p><div class="tv-shelf">'+['b1','a1','c1','d1'].map((n,i)=>'<div><img src="media/hero/'+n+'.jpg" alt=""><span>Episode 0'+(i+1)+'</span></div>').join('')+'</div></div>'
+ if(scene==='break')html=tvMoment('end')
+ screen.innerHTML='<div class="take '+scene+'">'+html+'</div>'
+ root.querySelectorAll('.sequence button').forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
+ elapsed=0;last=performance.now();sync()
 }
-
-async function startVideo(restart) {
-  const action = ++generation;
-  const video = videos[index];
-  if (!video) return;
-  if (restart) video.currentTime = 0;
-  video.muted = muted;
-  playing = true;
-  render();
-  try {
-    await video.play();
-  } catch {
-    if (action !== generation) return;
-    pause();
-    status.textContent = 'Playback paused. Press Resume to try again.';
-  }
+function sync(){
+ const run=visible&&!manual&&!document.hidden
+ root.querySelectorAll('video').forEach(v=>{v.muted=true;if(run)v.play().catch(()=>{});else v.pause()})
+ root.classList.toggle('frozen',!run)
+ $('.toggle').textContent=manual?'▶ Play':'Ⅱ Pause'
 }
-
-function goTo(next, shouldPlay = true, preview = false) {
-  if (isRewarded() && next === 3 && !unlocked && !preview) {
-    status.textContent = 'Finish watching the ad to unlock episode 02.';
-    return;
-  }
-  pause();
-  previewing = preview;
-  index = next;
-  started = true;
-  render();
-  status.textContent = steps[mode][index][1];
-  if (shouldPlay && !isLocked() && index < videos.length) startVideo(true);
+function choose(n){
+ channel=n;index=0;manual=false
+ const [kind,name,title,rows]=formats[n]
+ channels.forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+ $('.hardware').className='hardware '+kind
+ $('#device-name').textContent=name;$('.guide h3').textContent=title
+ $('.sequence').innerHTML=rows.map(([,a,b],i)=>'<button><span>0'+(i+1)+'</span><div><strong>'+a+'</strong><small>'+b+'</small></div></button>').join('')
+ root.querySelectorAll('.sequence button').forEach((el,i)=>el.onclick=()=>{index=i;manual=false;render()})
+ render()
 }
-
-function setMode(next) {
-  mode = next;
-  index = 0;
-  unlocked = false;
-  previewing = false;
-  started = false;
-  pause();
-  videos.forEach(video => { video.currentTime = 0; });
-  modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-  buttons.forEach((button,i) => {
-    button.querySelector('b').textContent = steps[mode][i][0];
-    button.querySelector('small').textContent = steps[mode][i][1];
-  });
-  document.querySelector('#mode-description').textContent = isRewarded()
-    ? 'Watch an ad to unlock the next episode.'
-    : 'See how a sponsored ad appears between clips.';
-  document.querySelector('#experience-note').textContent = isRewarded()
-    ? 'Simulated placement with supplied Bingo Blitz creative. A separate install-based offer could unlock additional episodes.'
-    : 'Simulated placement with supplied Bingo Blitz creative. The store screen is a preview.';
-  status.textContent = 'Play the experience or select a step.';
-}
-
-function modeFromUrl() {
-  return location.hash === '#experience-non-rewarded' ? 'non-rewarded' : 'rewarded';
-}
-
-modes.forEach(button => button.addEventListener('click', () => {
-  if (mode === button.dataset.mode) return;
-  setMode(button.dataset.mode);
-  history.replaceState(null,'',isRewarded() ? '#experience' : '#experience-non-rewarded');
-}));
-window.addEventListener('hashchange', () => {
-  if (!location.hash.startsWith('#experience')) return;
-  const next = modeFromUrl();
-  if (mode !== next) setMode(next);
-  if (next === 'non-rewarded') document.querySelector('#experience').scrollIntoView();
-});
-
-play.addEventListener('click', () => {
-  if (playing) {
-    pause();
-    status.textContent = 'Paused. Press Resume to continue.';
-  } else if (isLocked()) goTo(2);
-  else if (!started || index === 3 || videos[index].ended) {
-    unlocked = false;
-    goTo(0);
-  } else startVideo(false);
-});
-sound.addEventListener('click', () => {
-  muted = !muted;
-  videos.forEach(video => { video.muted = muted; });
-  sound.setAttribute('aria-pressed', String(!muted));
-  sound.textContent = muted ? 'Sound off' : 'Sound on';
-});
-videos.forEach((video,i) => video.addEventListener('ended', () => {
-  if (index !== i || !playing) return;
-  if (isRewarded() && i === 2) {
-    unlocked = true;
-    goTo(3, false);
-  } else if (i === 0 || (!isRewarded() && i === 1)) goTo(i + 1);
-  else {
-    pause();
-    status.textContent = isRewarded() ? 'Episode complete. Replay to see the reward flow again.' : 'Ad finished. Tap Get or select Preview the destination.';
-  }
-}));
-buttons.forEach(button => button.addEventListener('click', () => {
-  const step = Number(button.dataset.step);
-  goTo(step, true, isRewarded() && step === 3 && !unlocked);
-}));
-adButton.addEventListener('click', () => { if (!isRewarded()) goTo(3,false); });
-watchAd.addEventListener('click', () => goTo(2));
-playUnlocked.addEventListener('click', () => { if (unlocked || previewing) goTo(1, true, previewing); });
-
-function navigate(delta) {
-  const next = index + delta;
-  if (next >= 0 && next < frames.length) goTo(next);
-}
-screen.addEventListener('keydown', event => {
-  if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
-  event.preventDefault();
-  navigate(event.key === 'ArrowDown' ? 1 : -1);
-});
-screen.addEventListener('pointerdown', event => {
-  pointerStart = event.target.closest('button') ? null : event.clientY;
-});
-screen.addEventListener('pointerup', event => {
-  if (pointerStart === null) return;
-  const distance = pointerStart - event.clientY;
-  pointerStart = null;
-  if (Math.abs(distance) >= 35) navigate(distance > 0 ? 1 : -1);
-});
-screen.addEventListener('pointercancel', () => { pointerStart = null; });
-screen.addEventListener('wheel', event => {
-  if (document.activeElement !== screen || Math.abs(event.deltaY) < 12) return;
-  if (performance.now() - lastWheel < 550) return;
-  lastWheel = performance.now();
-  event.preventDefault();
-  navigate(event.deltaY > 0 ? 1 : -1);
-}, {passive:false});
-document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
-setMode(modeFromUrl());
-if (location.hash === '#experience-non-rewarded') window.addEventListener('load', () => document.querySelector('#experience').scrollIntoView(), {once:true});
+channels.forEach((el,i)=>el.onclick=()=>choose(i))
+$('.toggle').onclick=()=>{manual=!manual;sync()}
+$('.restart').onclick=()=>choose(channel)
+$('.display').onclick=()=>{index=(index+1)%formats[channel][3].length;manual=false;render()}
+const preview=new URLSearchParams(location.search).get('preview')
+choose(preview==='offerwall'?1:preview==='ctv'||preview==='ctv-qr'?3:0)
+if(preview==='ctv-qr'){index=2;render();elapsed=3100;$('.take').innerHTML=tvMoment('spot');manual=true;sync()}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('.theater'))
+document.addEventListener('visibilitychange',sync)
+setInterval(()=>{
+ const now=performance.now(),delta=now-last;last=now
+ if(!visible||manual||document.hidden)return
+ const rows=formats[channel][3]
+ elapsed+=delta
+ if(channel===3&&index===2){
+  const phase=elapsed<3000?'end':elapsed<11000?'spot':'next'
+  if($('.take [data-phase]').dataset.phase!==phase){$('.take').innerHTML=tvMoment(phase);sync()}
+  if(phase==='spot')$('#tv-time').textContent=Math.ceil((11000-elapsed)/1000)
+ }
+ const counter=$('#ow-count');if(counter)counter.textContent=Math.min(100,Math.floor(elapsed/35))
+ if(elapsed>=rows[index][3]*1000){index=(index+1)%rows.length;render()}
+},100)
+})()

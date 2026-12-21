@@ -1,0 +1,37 @@
+.goal-layout .flow-destination p{margin-top:8px;color:var(--brand-muted)}
+.goal-layout .industry-contact{margin-top:34px}
+.trial-art{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,var(--brand-blue),var(--brand-navy));overflow:hidden;padding-block:12%}
+.trial-art img{width:33%;border-radius:12px;box-shadow:0 14px 32px #14093388;transform:rotate(-11deg)}
+.trial-art img:nth-child(2){width:40%;z-index:1;margin-inline:-10%;transform:translateY(-6%)}
+.trial-art img:last-child{transform:rotate(11deg)}
+.trial-example .proof-copy strong{font-size:clamp(44px,6.7vw,86px);letter-spacing:-.065em}
+.goal-layout #routes{margin:52px 0 0}
+.goal-layout .order-routes{gap:22px}
+.goal-layout .order-route{display:grid;grid-template-columns:34% 1fr;background:linear-gradient(120deg,var(--brand-tint),var(--brand-ice));border:none;border-radius:22px}
+.goal-layout .route-cover{height:100%;min-height:0;object-fit:cover}
+.goal-layout .route-web .route-cover{object-fit:contain;background:var(--brand-ice);padding:12px}
+.goal-layout .route-body{padding:28px 8%}
+.goal-layout .route-body h3 img{height:32px;width:auto;max-width:135px;object-fit:contain;margin:14px 0 18px}
+.goal-layout .route-result{display:block;margin-bottom:20px}
+.goal-layout .route-result strong{display:block;font-size:clamp(54px,5vw,80px);font-weight:550;color:var(--brand-hover);line-height:1.08;margin-bottom:10px}
+.goal-layout .route-result p{font-size:17px;color:var(--brand-navy);line-height:1.35}
+.goal-layout .route-links .btn{background:var(--brand-deep);color:white;border:none}
+.goal-layout .route-links .btn:hover{background:var(--brand-blue)}
+.goal-layout .order-flow{margin:60px 0 48px;padding:0;background:transparent;border:none}
+.goal-layout .order-flow h2{font-size:clamp(32px,3.5vw,46px);letter-spacing:-.056em;font-weight:550}
+.goal-layout .order-flow-hint{font-size:16px}
+.order-path{display:grid;grid-template-columns:36% 1fr;gap:5%;margin:26px 0 14px}
+.order-path ol{display:flex;flex-direction:column;margin:0;gap:0;position:relative}
+.order-path ol:before{position:absolute;content:"";top:9%;bottom:9%;left:19px;width:2px;background:var(--brand-edge)}
+.order-path li{flex:1}
+.order-path li button{padding:9px 0;gap:16px;position:relative;border:none;background:none;font-size:20px;color:var(--brand-hover)}
+.order-path li button span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand-ice);color:var(--brand-mid);font-size:13px}
+.order-path li button[aria-pressed=true],.order-path li button:hover{color:var(--brand-blue);background:none}
+.order-path li button[aria-pressed=true] span{background:var(--brand-blue);color:white}
+.order-path .order-step-detail{background:linear-gradient(125deg,var(--brand-navy),var(--brand-hover));margin:0;border-radius:22px;border:none;padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center;color:white}
+.order-path .order-step-detail h3{font-size:32px}
+.order-path .order-step-detail p{color:var(--brand-ice);font-size:17px;line-height:1.55;max-width:540px;margin:9px 0 14px}
+.order-path .order-step-detail a{color:white;text-underline-offset:5px;font-size:15px;align-self:start}
+.goal-layout .magalu-journey{border-top:1px solid var(--brand-edge);padding-top:42px}
+@media(max-width:1000px){.goal-layout .order-routes{grid-template-columns:1fr}.goal-layout .route-cover{position:absolute;width:34%;inset:0}.goal-layout .order-route{position:relative}.goal-layout .route-body{grid-column:2}}
+@media(max-width:680px){.goal-layout #routes{margin-top:30px}.goal-layout .route-body{padding:22px 16px}.goal-layout .route-links .btn{font-size:12px;padding:10px 12px}.goal-layout .route-result p{font-size:15px}.goal-layout .route-body h3 img{height:25px}.goal-layout .route-result strong{font-size:45px}.order-path{grid-template-columns:1fr;gap:16px}.order-path ol{display:grid;grid-template-columns:1fr 1fr;gap:6px}.order-path ol:before{display:none}.order-path li button{font-size:13px;gap:6px}.order-path li button span{width:29px;height:29px;font-size:11px;flex:none}.order-path .order-step-detail{min-height:265px}.trial-art{padding:26px}.trial-art img{max-width:126px}.goal-layout .order-flow{margin:40px 0}.goal-layout .flow-destination h2{font-size:23px}}

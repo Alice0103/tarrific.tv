@@ -1,0 +1,11 @@
+#goals .app-result>div{width:70%;transform:rotate(-4deg);padding-inline:10px}
+.goal-layout .route-app .route-cover,.industry-proof.official-kfc .proof-photo{object-fit:contain;background:#fff;padding:12%}
+.goal-layout .route-app .route-cover{padding:4%;border:1px solid var(--brand-ice);border-radius:20px}
+.goal-layout .route-app h3,.official-kfc .proof-copy h3{font-size:clamp(21px,2vw,30px);letter-spacing:-.045em;color:var(--brand-navy);margin:15px 0}
+.official-kfc,.trial-example{border:1px solid var(--brand-tint);margin-top:36px}
+.trial-example .trial-art img{aspect-ratio:9/16;object-fit:cover}
+.trial-example .trial-art{background:linear-gradient(120deg,var(--brand-navy),#333b6f)}
+.trial-example .proof-copy strong{font-size:clamp(42px,5.7vw,78px);color:#303d94}
+.value-case{margin-bottom:45px}
+@media(max-width:680px){.goal-layout .route-app h3{font-size:19px}.goal-layout .route-app .route-result strong{font-size:37px}.industry-proof.official-kfc .proof-photo{height:190px;padding:30px}}
+.violet-banner .order-confirm strong{color:var(--brand-navy)}

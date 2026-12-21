@@ -1,0 +1,36 @@
+:root{
+ --brand-navy:#191f41;
+ --brand-deep:#242c5c;
+ --brand-mid:#1d346d;
+ --brand-blue:#2456c5;
+ --brand-hover:#163c95;
+ --brand-muted:#52617e;
+ --brand-edge:#d7e5f8;
+ --brand-tint:#e3f0ff;
+ --brand-ice:#edf5ff;
+ --brand-paper:#f7faff;
+ --brand-glow:#c4dbff;
+ --brand-banner:radial-gradient(ellipse at 10% 18%,rgba(0,133,254,.13),transparent 59%),radial-gradient(ellipse at 90% 10%,rgba(93,68,223,.15),transparent 62%),linear-gradient(118deg,var(--brand-navy),var(--brand-deep) 72%,#333b6f);
+ --brand-light:radial-gradient(ellipse at 94% 0,var(--brand-glow),transparent 65%),linear-gradient(115deg,#fff,var(--brand-ice));
+ --brand-panel:linear-gradient(120deg,var(--brand-navy),#293f83);
+ --brand-feature:radial-gradient(ellipse at 24% 60%,#2858a4,transparent 56%),linear-gradient(130deg,var(--brand-deep),#101d40);
+}
+body>header.dark:not(.violet-banner){background:var(--brand-light)}
+body>header.dark:not(.violet-banner) nav>.btn{background:var(--brand-blue);color:white}
+body>header.dark:not(.violet-banner) nav>.btn:hover{background:var(--brand-hover)}
+body.about-editorial .editorial-photo{background:linear-gradient(140deg,#e1edff,#f6fbff);border-color:#94afd8}
+body.about-editorial .north-star{background:var(--brand-feature);color:white}
+body.about-editorial .career-hero{background:linear-gradient(125deg,var(--brand-ice),#d9e8ff)}
+body.about-editorial .career-connect{background:var(--brand-panel)}
+body.about-editorial :is(.career-hero,.cue,.about-hero) .btn{background:var(--brand-blue);color:white;border-color:transparent}
+body.about-editorial :is(.career-hero,.cue,.about-hero) .btn:hover{background:var(--brand-hover)}
+body.library .mast .hl,body.library .mast h1 span{color:#d9eaff}
+body.library :is(.signal-art,.card-art){background:var(--brand-feature)}
+body.library :is(.pull,.pullquote,.formula,.final,.final-cta,.event-banner),body .industry-contact,body .client-contact{background:var(--brand-panel)}
+body.library .paper :is(.blog-filter[aria-pressed=true],.event-empty button,#demo .btn,.event-aside .btn,.career-summary .btn){background:var(--brand-blue);color:white}
+body.library .paper :is(.event-empty button,#demo .btn,.event-aside .btn,.career-summary .btn):hover{background:var(--brand-hover)}
+body.library .paper :is(.final,.final-cta,.event-banner) .btn:hover{background:var(--brand-tint);color:var(--brand-navy)}
+body .industry-flow .flow-metrics{background:var(--brand-ice)}
+body .industry-flow .industry-proof:not(.trial-example),body .real-cases article,body .real-cases article+article{background:linear-gradient(125deg,#e2efff,#f2f7ff)}
+body .real-cases article+article{background:#eef2fc}
+body .industry-flow .industry-contact .btn{color:var(--brand-mid)}
