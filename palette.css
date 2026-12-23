@@ -15,6 +15,10 @@
  --brand-panel:linear-gradient(120deg,var(--brand-navy),#293f83);
  --brand-feature:radial-gradient(ellipse at 24% 60%,#2858a4,transparent 56%),linear-gradient(130deg,var(--brand-deep),#101d40);
 }
+header .official-brand{background:transparent!important;border-radius:0}
+:is(.top,header.dark:not(.violet-banner)) .official-brand{position:relative;padding:0}
+:is(.top,header.dark:not(.violet-banner)) .official-brand img{clip-path:inset(0 73% 0 0)}
+:is(.top,header.dark:not(.violet-banner)) .official-brand:after{content:"";position:absolute;inset:0;background:#191f41;mask:url('assets/brand.png') center/100% auto no-repeat;clip-path:inset(0 0 0 27%);pointer-events:none}
 body>header.dark:not(.violet-banner){background:var(--brand-light)}
 body>header.dark:not(.violet-banner) nav>.btn{background:var(--brand-blue);color:white}
 body>header.dark:not(.violet-banner) nav>.btn:hover{background:var(--brand-hover)}

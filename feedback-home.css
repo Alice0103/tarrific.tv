@@ -1,0 +1,31 @@
+.top .persistent-demo{position:fixed;top:19px;right:max(42px,calc((100vw - 1290px)/2));z-index:200;box-shadow:0 5px 22px #142c5533}
+.top{padding-right:155px}
+.dsp-comparison{padding:48px;margin-top:10px;margin-bottom:64px;border-radius:28px;background:linear-gradient(125deg,#edf5ff,#e2ebff);border:1px solid #d5e3fa;color:#191f41}
+.dsp-comparison>.wrap{width:auto;margin:0}
+.dsp-comparison .qb{font-size:14px;color:#52617e;margin-bottom:22px}
+.dsp-comparison .eyebrow{color:#2456c5;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dsp-comparison h2{font-size:clamp(30px,3.7vw,54px);line-height:1.08;letter-spacing:-.05em;font-weight:500;max-width:950px;margin:16px 0 20px}
+.dsp-comparison .hl{color:#2456c5}
+.dsp-comparison .sec-head p{max-width:720px;font-size:17px;line-height:1.6;color:#52617e}
+.dsp-comparison .cmp{margin-top:32px;border-radius:20px;overflow:hidden;border:1px solid #d5e3fa;background:#ffffff9c}
+.dsp-comparison .cmp-row{display:grid;grid-template-columns:1fr 135px 1.2fr;border-bottom:1px solid #d5e3fa;align-items:stretch;font-size:16px;line-height:1.5}
+.dsp-comparison .cmp-row:last-child{border:0}
+.dsp-comparison .cmp-row>div{padding:20px;display:flex;align-items:center}
+.dsp-comparison .gen{color:#63708a}
+.dsp-comparison .lbl{font-size:13px;justify-content:center;color:#52617e}
+.dsp-comparison .us{background:#dceaff70;color:#193c8b;font-weight:500}
+.dsp-comparison .cmp-head{background:#191f41;color:white;font-weight:600}
+.dsp-comparison .cmp-head>div{color:white;background:transparent}
+.dsp-comparison .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.dsp-comparison .cards3 .card{display:block;transform:none;padding:24px;border:1px solid #d5e3fa;border-radius:18px;background:white;box-shadow:none}
+.dsp-comparison .card:before,.dsp-comparison .card:after{display:none}
+.dsp-comparison .ic{display:none}
+.dsp-comparison h3{font-size:21px;line-height:1.2;letter-spacing:-.025em;font-weight:500;margin:0 0 13px}
+.dsp-comparison .card p{font-size:15px;line-height:1.6;color:#52617e}
+@media(max-width:720px){
+ .top .persistent-demo{right:20px;top:17px}.top{padding-right:0}.top nav{padding-right:0}
+ .dsp-comparison{padding:25px 18px;margin-bottom:40px}
+ .dsp-comparison .cmp-row{grid-template-columns:1fr 72px 1fr;font-size:13px;line-height:1.4}
+ .dsp-comparison .cmp-row>div{padding:14px 8px}.dsp-comparison .lbl{font-size:11px}
+ .dsp-comparison .cards3{grid-template-columns:1fr;gap:12px}.dsp-comparison .cards3 .card{padding:20px}
+}
