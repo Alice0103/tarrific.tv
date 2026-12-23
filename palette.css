@@ -15,6 +15,7 @@
  --brand-panel:linear-gradient(120deg,var(--brand-navy),#293f83);
  --brand-feature:radial-gradient(ellipse at 24% 60%,#2858a4,transparent 56%),linear-gradient(130deg,var(--brand-deep),#101d40);
 }
+img.verified-case-cover{object-fit:contain;background:#f2f6ff;padding:20px}
 body>header.dark{z-index:200}
 body>header:has(.solution-detail)>section.solution-detail{padding-bottom:38px}
 body>header:has(.order-hero)>section.order-hero{padding-bottom:38px}
