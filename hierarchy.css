@@ -1,0 +1,242 @@
+/* Shared editorial hierarchy for the branded marketing pages. */
+.site-type {
+  text-rendering: optimizeLegibility;
+}
+.site-type :is(h1,h2,h3,h4) {
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.site-type :is(p,li,dd) {
+  text-wrap: pretty;
+}
+.site-type :is(.btn,.pill) {
+  line-height: 1.3;
+  font-weight: 600;
+}
+.site-type :is(.label,.eyebrow,.event-kicker,.section-label) {
+  line-height: 1.45;
+  font-weight: 600;
+}
+.site-type :is(.top nav,.navlinks) {
+  line-height: 1.4;
+}
+.site-type .drama-title h1 {
+  font-size: clamp(46px,8.5vw,116px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.site-type :is(.showhead,.matching,.dsp-comparison .sec-head,.cases .sectionhead) h2 {
+  font-size: clamp(28px,3.3vw,44px);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.site-type .inventory-copy h2 {
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+.site-type :is(.inventory-desc,.matching>div>p,.dsp-comparison .sec-head>p) {
+  line-height: 1.65;
+}
+.site-type .dsp-comparison .cards3 h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.site-type .dsp-comparison .cards3 p {
+  line-height: 1.65;
+}
+.site-type :is(.genre-panel,.market-panel) h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.site-type .inventory-metrics strong {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+}
+.site-type .inventory-metrics span {
+  line-height: 1.45;
+}
+.site-type header.dark :is(.solution-intro,.hero) h1 {
+  font-size: clamp(38px,5.5vw,72px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 600;
+}
+.site-type main:not(.industry-flow,.paper,.verified-case)>.sectionhead h2,
+.site-type .solution-group>.sectionhead h2,
+.site-type main.wrap>section>.sectionhead h2 {
+  font-size: clamp(28px,3.3vw,44px);
+  line-height: 1.16;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.site-type .picture-copy h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.site-type .picture-copy p {
+  line-height: 1.5;
+}
+.site-type.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1 {
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 550;
+}
+.site-type.detail-type :is(.client-lead,.client-contact,.client-plan,.intro-strategy,.sectionhead,.industry-contact,.commerce-strategy) h2 {
+  line-height: 1.25;
+  font-weight: 550;
+}
+.site-type.detail-type .inline-client-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.site-type .inline-client-header p,
+.site-type.detail-type .client-meta {
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+.site-type.detail-type .inline-result {
+  font-size: clamp(26px,2.9vw,38px);
+  line-height: 1.22;
+  letter-spacing: -.035em;
+}
+.site-type.detail-type :is(.client-lead p,.inline-client-intro,.intro-strategy p,.commerce-strategy-grid p) {
+  line-height: 1.65;
+  max-width: 70ch;
+}
+.site-type.detail-type .verified-case .kpi b,
+.site-type :is(.contract-numbers,.route-result,.proof-copy) strong {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.site-type.detail-type .verified-case .kpi span {
+  display: block;
+  max-width: 25ch;
+  line-height: 1.45;
+}
+.site-type.detail-type main .voice blockquote {
+  font-size: clamp(19px,1.9vw,25px);
+  line-height: 1.5;
+  letter-spacing: -.015em;
+}
+.site-type.detail-type .voice cite {
+  line-height: 1.5;
+  font-style: normal;
+}
+.site-type.detail-type .goal-layout .order-flow h2 {
+  font-size: clamp(26px,2.6vw,34px);
+  font-weight: 550;
+  line-height: 1.22;
+}
+.site-type .order-path .order-step-detail h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.site-type .route-body h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.site-type .order-path .order-step-detail p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.site-type.detail-type .verified-case .magalu-journey h2 {
+  font-size: clamp(25px,2.6vw,34px);
+  line-height: 1.24;
+}
+.site-type.library .mast h1 {
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.site-type.library:not(.detail-type) .mast h1 {
+  font-size: clamp(36px,4.7vw,62px);
+}
+.site-type.library .mast p {
+  line-height: 1.6;
+}
+.site-type.library .paper :is(h2,h3,h4) {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.site-type.library .paper :is(.card-copy,.directory,.ttv-insight-card) h3 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+.site-type.library .featured-copy h2 {
+  font-size: clamp(26px,2.5vw,34px);
+  line-height: 1.24;
+}
+.site-type.library .paper :is(.article-body,.story article) {
+  max-width: 74ch;
+}
+.site-type.library .paper :is(.article-body,.story article,.event-detail article,.career-detail-layout article) :is(p,li) {
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+.site-type.library .paper article h2:not(:first-child) {
+  margin-top: 2em;
+  margin-bottom: .65em;
+}
+.site-type.library .paper article h3:not(:first-child) {
+  margin-top: 1.6em;
+  margin-bottom: .65em;
+}
+.site-type.about-editorial .about-hero h1 {
+  font-size: clamp(32px,4.3vw,58px);
+}
+.site-type.about-editorial :is(.about-story,.recognition,.career-hero)>h2,
+.site-type.about-editorial .about-story h2 {
+  font-size: clamp(28px,3.4vw,44px);
+  line-height: 1.2;
+  font-weight: 550;
+}
+.site-type.about-editorial .north-star {
+  font-size: clamp(27px,4vw,54px);
+  line-height: 1.22;
+}
+.site-type.about-editorial .recognition-grid h3,
+.site-type.about-editorial .career-values-grid h3 {
+  line-height: 1.35;
+}
+.site-type.about-editorial .career-role h3 {
+  line-height: 1.35;
+}
+.site-type .ttv-footer-col h4 {
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .015em;
+}
+.site-type .ttv-footer-col a {
+  line-height: 1.55;
+}
+@media(max-width:710px) {
+  .site-type .top nav,.site-type header.dark .navlinks {
+    line-height: 1.5;
+  }
+  .site-type.detail-type .inline-client-header h2 {
+    font-size: 22px;
+  }
+  .site-type.library .paper :is(.card-copy,.directory,.ttv-insight-card) h3 {
+    font-size: 20px;
+  }
+  .site-type.about-editorial .career-openings .career-section-heading h2 {
+    font-size: 30px;
+    line-height: 1.25;
+  }
+  .site-type .order-path .order-step-detail h3 {
+    font-size: 23px;
+  }
+}
+.site-type .magalu-journey h2 {
+  font-size: clamp(25px,2.6vw,34px);
+  line-height: 1.24;
+  letter-spacing: -.035em;
+}
