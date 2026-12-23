@@ -16,14 +16,14 @@ const formats=[
  ['reward','Return and claim coins','Illustration · return to Rewards and claim a daily reward.',4],
  ['unlock','Keep watching','Illustration · use the reward to unlock an episode.',4]]],
  ['laptop','Desktop browser','From short drama to gameplay.',[
- ['episode','Watch in a browser','Watch a short drama and choose an episode in the browser.',8],
- ['ad','See the video ad','A display panel invites the viewer to try OrbitTail.',8],
- ['download','Visit the landing page','Download OrbitTail from the game’s website.',5],
- ['gameplay','Play the game','The viewer opens the game and starts playing.',8]]],
+ ['episode','Watch in a browser','Watch a short drama and choose an episode in the browser.',3],
+ ['ad','See the video ad','A display panel invites the viewer to try OrbitTail.',3],
+ ['download','Visit the landing page','Download OrbitTail from the game’s website.',4],
+ ['gameplay','Play the game','The viewer opens the game and starts playing.',4]]],
  ['tv','Connected TV · Concept','From the home screen to gameplay.',[
- ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',6],
- ['download','Download the game','Open the OrbitTail download screen.',5],
- ['gameplay','Play the game','Launch OrbitTail and explore the galaxy.',8]]]
+ ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',3],
+ ['download','Download the game','Open the OrbitTail download screen.',3],
+ ['gameplay','Play the game','Launch OrbitTail and explore the galaxy.',4]]]
 ]
 let channel=0,index=0,elapsed=0,manual=false,visible=false,last=performance.now()
 let webEpisode=1
@@ -99,7 +99,7 @@ $('.display').onclick=event=>{
 const preview=new URLSearchParams(location.search).get('preview')
 choose(preview==='offerwall'?1:preview==='ctv'||preview==='ctv-qr'?3:0)
 if(preview==='ctv-qr'){index=1;render();elapsed=3100;$('.take').innerHTML=tvMoment('spot');manual=true;sync()}
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('.theater'))
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root)
 document.addEventListener('visibilitychange',sync)
 setInterval(()=>{
  const now=performance.now(),delta=now-last;last=now
