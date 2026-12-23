@@ -159,3 +159,6 @@
  .hardware.phone-landscape .display{border-radius:15px}
  .hardware.phone-landscape::before{left:4px;width:5px}
 }
+.ctv-mobile-cta ol{margin:3cqw 0 0;padding-left:3cqw;font-size:2.6cqw;line-height:1.65;color:#d6e5ff}
+.ctv-mobile-cta li{padding-left:.5cqw;margin-bottom:1cqw}
+.hardware.tv:has(.ctv-mobile-cta) .display{cursor:default}

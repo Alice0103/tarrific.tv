@@ -1,0 +1,101 @@
+/* Scenelet is an original, fictional short-drama app for the placement demo. */
+.scenelet{
+ --app-ink:#edf0ff;--app-soft:#a5afca;--app-accent:#c8c2ff;
+ position:absolute;inset:0;display:flex;flex-direction:column;
+ background:#111a30;color:var(--app-ink);font-size:4cqw;line-height:1.4;text-align:left;
+}
+.scenelet h4,.scenelet p{margin:0}
+.scenelet button{font:inherit;cursor:pointer}
+.scenelet-head{
+ display:flex;align-items:center;justify-content:space-between;gap:3cqw;
+ padding:15cqw 6cqw 5cqw;flex:none;
+}
+.scenelet-head>div{display:flex;align-items:center;gap:2cqw}
+.scenelet-head .scenelet-logo{
+ display:grid;place-items:center;width:8cqw;height:8cqw;border-radius:2.5cqw;
+ color:#19223e;background:#c8c2ff;font-size:7cqw;font-weight:700;line-height:1;
+}
+.scenelet-head strong{font-size:7cqw;letter-spacing:-.06em;font-weight:600}
+.scenelet-head>span{font-size:3.5cqw;color:var(--app-soft)}
+.scenelet-page{padding:0 6cqw;overflow-y:auto;scrollbar-width:none;min-height:0;flex:1}
+.scenelet-intro>small,.scenelet-game-title small{
+ color:var(--app-accent);font-size:2.8cqw;letter-spacing:.09em;font-weight:600;
+}
+.scenelet-intro h4{font-size:7.6cqw;line-height:1.12;font-weight:500;letter-spacing:-.04em;margin:3cqw 0}
+.scenelet-intro p{font-size:3.8cqw;color:var(--app-soft);line-height:1.5}
+.scenelet-tabs{display:flex;gap:5cqw;font-size:3.6cqw;color:var(--app-soft);margin:5cqw 0 4cqw}
+.scenelet-tabs>span:first-child{color:var(--app-ink);border-bottom:2px solid var(--app-accent);padding-bottom:1cqw}
+.scenelet-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw 3cqw;padding-bottom:5cqw}
+.scenelet-posters img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2.5cqw}
+.scenelet-posters span{display:block;font-size:3cqw;line-height:1.3;margin-top:1.8cqw}
+.scenelet-nav{
+ display:flex;align-items:center;justify-content:center;gap:18cqw;
+ padding:3cqw 6cqw 4cqw;border-top:1px solid #ffffff12;background:#111a30;flex:none;
+}
+.scenelet-nav button{display:flex;align-items:center;gap:2cqw;font-size:3.5cqw;color:var(--app-soft);padding:0}
+.scenelet-nav button span{font-size:6cqw;line-height:1}
+.scenelet-nav button[aria-current=page]{color:var(--app-accent)}
+.scenelet-wallet{
+ background:linear-gradient(120deg,#333d66,#242e4c);border:1px solid #ffffff16;
+ border-radius:4cqw;margin:5cqw 0;padding:4cqw 5cqw;display:grid;grid-template-columns:1fr auto;gap:1cqw;
+}
+.scenelet-wallet>span{font-size:3.3cqw;color:#c2cbe4}
+.scenelet-wallet>span:last-child{grid-column:1/-1;font-size:3cqw}
+.scenelet-wallet strong{font-size:7cqw;line-height:1;grid-row:1/3;grid-column:2}
+.scenelet-wallet small{font-size:3.5cqw;font-weight:400}
+.scenelet-section{display:flex;align-items:baseline;justify-content:space-between;margin:5cqw 0 3cqw}
+.scenelet-section h4{font-size:5cqw;font-weight:500;letter-spacing:-.02em}
+.scenelet-section>span{font-size:3cqw;color:var(--app-soft)}
+.scenelet .scenelet-offer{display:block;text-align:left;padding:0;width:100%;background:#202d48;border:1px solid #ffffff17;border-radius:4cqw;overflow:hidden}
+.scenelet-offer-art{height:33cqw;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 25% 100%,#4e64a5,transparent),#25315c;padding:3cqw 5cqw}
+.scenelet-offer-art img{width:29cqw;height:29cqw;object-fit:contain;border-radius:4cqw}
+.scenelet-offer-art>span{max-width:15ch;font-size:3.5cqw;line-height:1.5;letter-spacing:.1em;color:#d1d2ff}
+.scenelet-offer-copy{padding:4cqw;display:grid;grid-template-columns:1fr auto;gap:3cqw}
+.scenelet-offer-copy h4{font-size:5.5cqw;font-weight:600}
+.scenelet-offer-copy>div>span{display:block;font-size:3.1cqw;color:var(--app-soft);margin-top:1cqw}
+.scenelet-offer-copy>strong{font-size:4.5cqw;align-self:center;color:var(--app-accent)}
+.scenelet-offer-link{grid-column:1/-1;text-align:center;font-size:3.8cqw;background:#c8c2ff;color:#19223e;border-radius:8cqw;padding:2.5cqw}
+.scenelet .scenelet-footnote{font-size:2.8cqw;line-height:1.5;color:var(--app-soft);margin:3cqw 0;text-align:center}
+.scenelet .scenelet-back{padding:0;color:var(--app-soft);font-size:3.4cqw;margin-bottom:4cqw}
+.scenelet-game-title{display:flex;gap:4cqw;align-items:center;margin-bottom:5cqw}
+.scenelet-game-title>img{width:23cqw;height:23cqw;border-radius:5cqw}
+.scenelet-game-title h4{font-size:8cqw;line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:1cqw 0}
+.scenelet-game-title p{font-size:3.3cqw;color:var(--app-soft)}
+.scenelet-earn{background:#2d3559;border:1px solid #ffffff15;padding:4cqw 5cqw;border-radius:4cqw;margin-bottom:5cqw}
+.scenelet-earn>span{display:block;font-size:3.5cqw;color:#c2cbe4;margin-bottom:1cqw}
+.scenelet-earn>strong{font-size:10cqw;line-height:1.15;color:#d3d0ff;font-weight:500}
+.scenelet-earn small{font-size:4cqw;font-weight:400}
+.scenelet-how{font-size:5cqw;font-weight:500;line-height:1.3}
+.scenelet-rules{list-style:none;padding:0;margin:4cqw 0}
+.scenelet-rules li{display:flex;gap:3cqw;align-items:flex-start;margin:0 0 4cqw}
+.scenelet-rules li>span{width:6cqw;height:6cqw;background:#2b3656;border-radius:50%;display:grid;place-items:center;flex:none;font-size:3.2cqw;color:#d7d4ff}
+.scenelet-rules strong{font-size:4cqw;line-height:1.4;font-weight:500;letter-spacing:0}
+.scenelet-rules p{font-size:3.3cqw;line-height:1.5;color:var(--app-soft);margin-top:1cqw}
+.scenelet-bottom{flex:none;padding:3cqw 6cqw 4cqw;border-top:1px solid #ffffff12}
+.scenelet .scenelet-bottom button,.scenelet-claim-body button{
+ display:block;width:100%;background:#c8c2ff;color:#19223e;font-size:4.5cqw;font-weight:600;padding:3.5cqw;border-radius:9cqw;
+}
+.scenelet-bottom>span{display:block;color:var(--app-soft);font-size:2.8cqw;text-align:center;margin-top:2cqw}
+.scenelet-claim-body{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0 7cqw 8cqw;text-align:center}
+.scenelet-reward-symbol{font-size:25cqw;line-height:1;color:#d3d0ff;margin-bottom:6cqw}
+.scenelet-claim-body>small{font-size:3.1cqw;letter-spacing:.12em;color:var(--app-accent)}
+.scenelet-claim-body h4{font-size:9cqw;line-height:1.15;letter-spacing:-.04em;font-weight:500;margin:4cqw 0}
+.scenelet-claim-body>strong{font-size:17cqw;font-weight:500;line-height:1.2;color:#d3d0ff}
+.scenelet-claim-body>strong span{font-size:5cqw}
+.scenelet-claim-body>p{font-size:3.8cqw;line-height:1.5;color:var(--app-soft);margin:4cqw 0 8cqw}
+.scenelet-claim-body>span{font-size:3cqw;color:var(--app-soft);margin-top:3cqw}
+.scenelet-player{background:#111a30}
+.scenelet-player>video{position:absolute;inset:0}
+.scenelet-player .scenelet-head{position:relative;z-index:1;background:linear-gradient(#111a30c9,transparent)}
+.scenelet-player-copy{position:absolute;bottom:0;left:0;right:0;padding:12cqw 6cqw 8cqw;background:linear-gradient(transparent,#10182df5)}
+.scenelet-player-copy>span{font-size:3cqw;letter-spacing:.1em;color:#d0ccff}
+.scenelet-player-copy h4{font-size:8cqw;line-height:1.2;letter-spacing:-.035em;font-weight:500;margin:3cqw 0}
+.scenelet-player-copy p{font-size:4cqw;color:#d3d8eb}
+.scenelet-watch-progress{height:2px;border-radius:2px;background:#ffffff40;margin:5cqw 0 3cqw;overflow:hidden}
+.scenelet-watch-progress i{display:block;height:100%;width:35%;background:#d0ccff;animation:scenelet-progress 3s linear infinite}
+.scenelet-player-copy small{font-size:3.3cqw;color:#b9c0d6}
+.scenelet-unlocked{position:absolute;top:27cqw;left:5cqw;right:5cqw;text-align:center;background:#c8c2ff;color:#19223e;border-radius:4cqw;padding:3cqw;font-size:3.6cqw}
+@keyframes scenelet-progress{from{width:15%}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.scenelet-watch-progress i{animation:none;width:70%}}
+/* Pausing a demo should leave the current app screen fully visible. */
+.frozen .take:has(.scenelet){animation:none}
