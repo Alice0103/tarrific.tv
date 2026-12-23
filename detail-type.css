@@ -1,0 +1,40 @@
+/* Shared type scale for content and campaign detail pages. */
+body.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1{
+ font-size:clamp(34px,4.2vw,56px);
+ line-height:1.12;
+ letter-spacing:-.045em;
+}
+body.detail-type .client-name{font-size:23px}
+body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:18px;line-height:1.6}
+body.detail-type :is(.client-lead,.client-contact,.client-plan,.intro-strategy,.sectionhead,.industry-contact,.commerce-strategy) h2{
+ font-size:clamp(26px,2.6vw,34px);
+ line-height:1.18;
+ letter-spacing:-.035em;
+}
+body.detail-type .inline-result{font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.04em}
+body.detail-type .inline-client-header h2{font-size:27px}
+body.detail-type .verified-case .kpi b{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.05em;line-height:1.12}
+body.detail-type .contract-numbers strong{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em}
+body.detail-type .real-cases strong{font-size:clamp(44px,5.5vw,68px);letter-spacing:-.05em}
+body.detail-type .proof-copy strong{font-size:clamp(44px,5.6vw,72px);letter-spacing:-.05em}
+body.detail-type .trial-example .proof-copy strong{font-size:clamp(32px,4vw,48px)}
+body.detail-type .route-result strong{font-size:clamp(36px,4vw,52px)}
+body.detail-type main .voice blockquote{font-size:clamp(21px,2.15vw,28px);line-height:1.4;letter-spacing:-.025em}
+body.detail-type .definition{font-size:21px;line-height:1.35}
+body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:25px;line-height:1.25}
+body.detail-type.library .paper :is(h2,h3,h4){font-size:clamp(24px,2.3vw,30px);line-height:1.22;letter-spacing:-.03em}
+body.detail-type.library .paper :is(h3,h4){font-size:23px}
+body.detail-type.library :is(.pull,.pullquote,.formula){font-size:clamp(21px,2.1vw,27px);line-height:1.4}
+body.detail-type.library .stat-strip b{font-size:clamp(28px,2.9vw,38px)}
+@media(max-width:700px){
+ body.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1{font-size:32px;line-height:1.13}
+ body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:17px}
+ body.detail-type .inline-result{font-size:29px}
+ body.detail-type .verified-case .kpi b{font-size:32px}
+ body.detail-type .contract-numbers strong{font-size:27px}
+ body.detail-type .real-cases strong,body.detail-type .proof-copy strong{font-size:44px}
+ body.detail-type .trial-example .proof-copy strong{font-size:34px}
+ body.detail-type .route-result strong{font-size:36px}
+ body.detail-type .definition{font-size:19px}
+ body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:23px}
+}
