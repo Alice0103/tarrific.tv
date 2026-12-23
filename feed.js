@@ -22,8 +22,8 @@ const formats=[
  ['gameplay','Play the game','The viewer opens the game and starts playing.',4]]],
  ['tv','Connected TV · Concept','From the home screen to gameplay.',[
  ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',3],
- ['download','Download the game','Open the OrbitTail download screen.',3],
- ['gameplay','Play the game','Launch OrbitTail and explore the galaxy.',4]]]
+ ['download','Play Now','The ad invites viewers to install OrbitTail on their own device.',3],
+ ['gameplay','Play the game','After installing on their own device, viewers launch OrbitTail and start playing.',4]]]
 ]
 let channel=0,index=0,elapsed=0,manual=false,visible=false,last=performance.now()
 let webEpisode=1
@@ -33,7 +33,7 @@ function browserPlayer(advertising){
  return '<div class="browser-watch"><header><span>SHORT DRAMA</span><small>Series / Episode '+webEpisode+'</small></header><div class="browser-watch-layout"><div class="browser-video">'+(advertising?landscapeGame():clip(video,'drama'))+'<span class="browser-caption">'+(advertising?'Sponsored · OrbitTail':'Episode '+webEpisode)+'</span></div><aside class="browser-episodes"><h4>Episodes</h4><small>Season 1</small><div>'+episodes+'</div></aside></div><footer>'+(advertising?'<span>OrbitTail · Catch stars. Explore the galaxy.</span><button type="button" data-visit-site>Visit website ↗</button>':'<span>Now playing · Episode '+webEpisode+'</span>')+'</footer></div>'
 }
 function landscapeGame(){return '<div class="orbit-landscape"><canvas aria-label="OrbitTail landscape gameplay animation"></canvas></div>'}
-function downloadScreen(){return '<div class="orbit-download"><div><small>ORBITTAIL</small><h4>Your next adventure awaits.</h4><p>Catch stars. Explore the galaxy.</p><button type="button" data-play-game>↓ Download</button></div><img src="media/fox.png" alt="OrbitTail fox companion"></div>'}
+function downloadScreen(isTV=false){return '<div class="orbit-download"><div><small>ORBITTAIL</small><h4>Your next adventure awaits.</h4><p>'+(isTV?'Get OrbitTail on your device and start playing.':'Catch stars. Explore the galaxy.')+'</p><button type="button" data-play-game>'+(isTV?'Play Now':'↓ Download')+'</button></div><img src="media/fox.png" alt="OrbitTail fox companion"></div>'}
 const fox='<img class="mascot" src="media/fox.png" alt="">'
 const clip=(name,cl='')=>'<video class="'+cl+'" muted playsinline loop preload="auto" src="media/'+name+'.mp4"></video>'
 const panel=(title,copy,cta)=>'<div class="sheet">'+fox+'<strong>'+title+'</strong><span>'+copy+'</span><b>'+cta+'</b></div>'
@@ -63,7 +63,7 @@ function render(){
  if(scene==='tvhome')html='<div class="tv-menu"><header><span>▶ DRAMA</span> <em>Home</em> Series　 My List　 Search</header><div class="tv-feature"><small>Sponsored</small><strong>ORBITTAIL</strong><span>Explore the galaxy　›</span></div><p>Continue watching</p><div class="tv-shelf">'+['b1','a1','c1','d1'].map((n,i)=>'<div><img src="media/hero/'+n+'.jpg" alt=""><span>Episode 0'+(i+1)+'</span></div>').join('')+'</div></div>'
  if(scene==='break')html=tvMoment('end')
  if(kind==='laptop'&&(scene==='episode'||scene==='ad'))html=browserPlayer(scene==='ad')
- if(scene==='download')html=downloadScreen()
+ if(scene==='download')html=downloadScreen(kind==='tv')
  if(scene==='gameplay')html=landscapeGame()
  screen.innerHTML='<div class="take '+scene+'">'+html+'</div>'
  root.querySelectorAll('.sequence button').forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
