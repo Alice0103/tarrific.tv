@@ -240,3 +240,20 @@
   line-height: 1.24;
   letter-spacing: -.035em;
 }
+/* Give the market opportunity its own visual emphasis within Inventory. */
+.site-type .inventory-metrics{
+ grid-template-columns:1.35fr 1fr 1fr;align-items:center;
+}
+.site-type .inventory-metrics>div:first-child{
+ padding:22px 24px;gap:20px;border:1px solid #c6dafa;border-radius:18px;
+ background:linear-gradient(120deg,#e0eeff,#f1f5ff);
+}
+.site-type .inventory-metrics>div:first-child strong{
+ font-size:clamp(40px,4vw,54px);color:#2456c5;line-height:1.1;
+}
+.site-type .inventory-metrics>div:first-child span{font-size:14px;line-height:1.5}
+@media(max-width:710px){
+ .site-type .inventory-metrics{grid-template-columns:1fr 1fr}
+ .site-type .inventory-metrics>div:first-child{grid-column:1/-1;display:flex;padding:22px}
+ .site-type .inventory-metrics>div:first-child strong{margin:0}
+}

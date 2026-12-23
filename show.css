@@ -141,3 +141,21 @@
 @keyframes tvLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tvEnd{from{transform:scaleX(.83)}to{transform:scaleX(1)}}
 @keyframes tvStart{from{transform:scaleX(0)}to{transform:scaleX(.12)}}
+.hardware.phone-landscape{
+ width:88%;border-radius:30px;padding:9px 20px;
+ box-shadow:0 0 0 2px #a7b1ca,0 20px 42px #10082d70;
+}
+.hardware.phone-landscape .display{aspect-ratio:16/9;border-radius:18px}
+.hardware.phone-landscape::before{
+ content:"";position:absolute;left:6px;top:43%;height:14%;width:6px;border-radius:8px;background:#272d40;
+}
+.hardware.phone-landscape::after{
+ content:"Mobile gameplay";position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);
+ font-size:13px;line-height:1.4;color:#d5e5ff;white-space:nowrap;
+}
+.tv-spot>div p{font-size:2.4cqw;line-height:1.5;max-width:24ch;margin:1cqw 0}
+@media(max-width:710px){
+ .hardware.phone-landscape{width:94%;padding:7px 15px;border-radius:23px}
+ .hardware.phone-landscape .display{border-radius:15px}
+ .hardware.phone-landscape::before{left:4px;width:5px}
+}
