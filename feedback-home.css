@@ -42,7 +42,7 @@
   content:"";
   position:absolute;
   inset:0;
-  mask:url("media/target-markets.png?v=dots-3") center / 100% 100% no-repeat;
+  mask:url("media/target-markets.png?v=equal-earth-4") center / 100% 100% no-repeat;
 }
 .market-art::before{
   background:radial-gradient(ellipse at 23% 31%,#1951db,transparent 24%),
