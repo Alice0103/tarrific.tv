@@ -72,8 +72,8 @@ function dramaPlayer(video,episode,unlocked){
 function render(){
  const [kind,,,rows]=formats[channel], [scene]=rows[index],wide=kind!=='phone',screen=$('.display')
  const mobileGameplay=kind==='tv'&&scene==='gameplay'
- $('.hardware').className='hardware '+(mobileGameplay?'phone-landscape':kind)
- $('.hardware').setAttribute('aria-label',mobileGameplay?'Landscape phone showing mobile gameplay':kind==='tv'?'Connected TV demonstration':kind==='laptop'?'Browser demonstration':'Mobile app demonstration')
+ $('.hardware').className='hardware '+(mobileGameplay?'phone':kind)
+ $('.hardware').setAttribute('aria-label',mobileGameplay?'Phone showing mobile gameplay':kind==='tv'?'Connected TV demonstration':kind==='laptop'?'Browser demonstration':'Mobile app demonstration')
  const drama=clip(['unlock','swipe','second'].includes(scene)?'a2':'a1','drama')
  let html=drama+'<span class="ep">Episode '+(['unlock','swipe','second'].includes(scene)?'02':'01')+'</span>'
  if(scene==='lock')html+= '<div class="paygate">Episode 02 · Locked<b>Earn 30 coins</b></div>'
