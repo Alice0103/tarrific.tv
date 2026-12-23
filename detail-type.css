@@ -1,40 +1,87 @@
 /* Shared type scale for content and campaign detail pages. */
 body.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1{
- font-size:clamp(34px,4.2vw,56px);
+ font-size:calc(clamp(34px,4.2vw,56px) - 2px);
  line-height:1.12;
  letter-spacing:-.045em;
 }
-body.detail-type .client-name{font-size:23px}
-body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:18px;line-height:1.6}
+body.detail-type .client-name{font-size:calc(23px - 2px)}
+body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:calc(18px - 2px);line-height:1.6}
 body.detail-type :is(.client-lead,.client-contact,.client-plan,.intro-strategy,.sectionhead,.industry-contact,.commerce-strategy) h2{
- font-size:clamp(26px,2.6vw,34px);
+ font-size:calc(clamp(26px,2.6vw,34px) - 2px);
  line-height:1.18;
  letter-spacing:-.035em;
 }
-body.detail-type .inline-result{font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.04em}
-body.detail-type .inline-client-header h2{font-size:27px}
-body.detail-type .verified-case .kpi b{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.05em;line-height:1.12}
-body.detail-type .contract-numbers strong{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em}
-body.detail-type .real-cases strong{font-size:clamp(44px,5.5vw,68px);letter-spacing:-.05em}
-body.detail-type .proof-copy strong{font-size:clamp(44px,5.6vw,72px);letter-spacing:-.05em}
-body.detail-type .trial-example .proof-copy strong{font-size:clamp(32px,4vw,48px)}
-body.detail-type .route-result strong{font-size:clamp(36px,4vw,52px)}
-body.detail-type main .voice blockquote{font-size:clamp(21px,2.15vw,28px);line-height:1.4;letter-spacing:-.025em}
-body.detail-type .definition{font-size:21px;line-height:1.35}
-body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:25px;line-height:1.25}
-body.detail-type.library .paper :is(h2,h3,h4){font-size:clamp(24px,2.3vw,30px);line-height:1.22;letter-spacing:-.03em}
-body.detail-type.library .paper :is(h3,h4){font-size:23px}
-body.detail-type.library :is(.pull,.pullquote,.formula){font-size:clamp(21px,2.1vw,27px);line-height:1.4}
-body.detail-type.library .stat-strip b{font-size:clamp(28px,2.9vw,38px)}
+body.detail-type .inline-result{font-size:calc(clamp(28px,3.4vw,44px) - 2px);line-height:1.15;letter-spacing:-.04em}
+body.detail-type .inline-client-header h2{font-size:calc(27px - 2px)}
+body.detail-type .verified-case .kpi b{font-size:calc(clamp(36px,4.6vw,60px) - 2px);letter-spacing:-.05em;line-height:1.12}
+body.detail-type .contract-numbers strong{font-size:calc(clamp(28px,3vw,40px) - 2px);letter-spacing:-.04em}
+body.detail-type .real-cases strong{font-size:calc(clamp(44px,5.5vw,68px) - 2px);letter-spacing:-.05em}
+body.detail-type .proof-copy strong{font-size:calc(clamp(44px,5.6vw,72px) - 2px);letter-spacing:-.05em}
+body.detail-type .trial-example .proof-copy strong{font-size:calc(clamp(32px,4vw,48px) - 2px)}
+body.detail-type .route-result strong{font-size:calc(clamp(36px,4vw,52px) - 2px)}
+body.detail-type main .voice blockquote{font-size:calc(clamp(21px,2.15vw,28px) - 2px);line-height:1.4;letter-spacing:-.025em}
+body.detail-type .definition{font-size:calc(21px - 2px);line-height:1.35}
+body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:calc(25px - 2px);line-height:1.25}
+body.detail-type.library .paper :is(h2,h3,h4){font-size:calc(clamp(24px,2.3vw,30px) - 2px);line-height:1.22;letter-spacing:-.03em}
+body.detail-type.library .paper :is(h3,h4){font-size:calc(23px - 2px)}
+body.detail-type.library :is(.pull,.pullquote,.formula){font-size:calc(clamp(21px,2.1vw,27px) - 2px);line-height:1.4}
+body.detail-type.library .stat-strip b{font-size:calc(clamp(28px,2.9vw,38px) - 2px)}
 @media(max-width:700px){
- body.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1{font-size:32px;line-height:1.13}
- body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:17px}
- body.detail-type .inline-result{font-size:29px}
- body.detail-type .verified-case .kpi b{font-size:32px}
- body.detail-type .contract-numbers strong{font-size:27px}
- body.detail-type .real-cases strong,body.detail-type .proof-copy strong{font-size:44px}
- body.detail-type .trial-example .proof-copy strong{font-size:34px}
- body.detail-type .route-result strong{font-size:36px}
- body.detail-type .definition{font-size:19px}
- body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:23px}
+ body.detail-type :is(.client-hero,.solution-detail,.subhero,.order-hero,.mast) h1{font-size:calc(32px - 2px);line-height:1.13}
+ body.detail-type .client-lead p,body.detail-type .inline-client-intro{font-size:calc(17px - 2px)}
+ body.detail-type .inline-result{font-size:calc(29px - 2px)}
+ body.detail-type .verified-case .kpi b{font-size:calc(32px - 2px)}
+ body.detail-type .contract-numbers strong{font-size:calc(27px - 2px)}
+ body.detail-type .real-cases strong,body.detail-type .proof-copy strong{font-size:calc(44px - 2px)}
+ body.detail-type .trial-example .proof-copy strong{font-size:calc(34px - 2px)}
+ body.detail-type .route-result strong{font-size:calc(36px - 2px)}
+ body.detail-type .definition{font-size:calc(19px - 2px)}
+ body.detail-type .flow-metrics .event-list div.Primary dd,body.detail-type .flow-metrics .event-list div:nth-child(2) dd{font-size:calc(23px - 2px)}
 }
+
+/* Supporting text follows the same two-pixel reduction. Small labels keep their size. */
+body.detail-type .solution-detail>div>p{font-size:16px}
+body.detail-type .subhero>p{font-size:16px}
+body.detail-type .client-meta{font-size:13px}
+body.detail-type .intro-strategy p{font-size:calc(clamp(18px,1.6vw,22px) - 2px)}
+body.detail-type .commerce-strategy-grid h3{font-size:21px}
+body.detail-type .commerce-strategy-grid p{font-size:15px}
+body.detail-type .flow-steps .step h3{font-size:19px}
+body.detail-type .flow-steps .step p{font-size:14px}
+body.detail-type .flow-metrics dd{font-size:17px}
+body.detail-type .flow-metrics .event-list.verified div:not(.Primary) dd{font-size:17px}
+body.detail-type .industry-flow .flow-metrics h2{font-size:23px}
+body.detail-type .industry-flow .flow-destination h2{font-size:21px}
+body.detail-type .industry-contact p{font-size:14px}
+body.detail-type .actual b{font-size:calc(clamp(22px,2.3vw,34px) - 2px)}
+body.detail-type .signal-copy b{font-size:calc(clamp(20px,2vw,30px) - 2px)}
+body.detail-type .case-brand,body.detail-type .real-cases b{font-size:19px}
+body.detail-type .real-cases p{font-size:14px}
+body.detail-type .kpi p{font-size:14px}
+body.detail-type.library .paper p,body.detail-type.library .paper li{font-size:15px}
+body.detail-type .verified-case .kpi span{font-size:15px}
+body.detail-type .client-plan h3{font-size:21px}
+body.detail-type .contract-numbers h2{font-size:18px}
+body.detail-type .contract-numbers span{font-size:14px}
+body.detail-type .verified-case .magalu-journey h2{font-size:calc(clamp(25px,3vw,40px) - 2px)}
+@media(max-width:700px){body.detail-type .verified-case .kpi span{font-size:14px}}
+
+body.detail-type.about-editorial .about-hero h1{font-size:calc(clamp(43px,4.85vw,70px) - 2px)}
+body.detail-type.about-editorial .about-hero p{font-size:calc(17px - 2px)}
+body.detail-type.about-editorial .about-story h2{font-size:calc(clamp(35px,4.4vw,61px) - 2px)}
+body.detail-type.about-editorial .about-story p,body.detail-type.about-editorial .about-story p:last-child{font-size:calc(17px - 2px)}
+body.detail-type.about-editorial .about-story p:first-child{font-size:calc(21px - 2px)}
+body.detail-type.about-editorial .north-star{font-size:calc(clamp(29px,4.6vw,62px) - 2px)}
+body.detail-type.about-editorial .recognition>h2{font-size:calc(clamp(31px,3.8vw,49px) - 2px)}
+body.detail-type.about-editorial .recognition-grid h3{font-size:calc(19px - 2px)}
+body.detail-type.about-editorial main>.cue h2{font-size:calc(28px - 2px)}
+body.detail-type.about-editorial .career-hero>h2{font-size:calc(clamp(35px,4.5vw,60px) - 2px)}
+body.detail-type.about-editorial .career-hero-bottom p{font-size:calc(16px - 2px)}
+body.detail-type.about-editorial .career-story-copy h2{font-size:calc(34px - 2px)}
+body.detail-type.about-editorial .career-story-copy p{font-size:calc(15px - 2px)}
+body.detail-type.about-editorial .career-values .career-section-heading h2{font-size:calc(32px - 2px)}
+body.detail-type.about-editorial .career-values-grid h3{font-size:calc(20px - 2px)}
+body.detail-type.about-editorial .career-openings .career-section-heading h2{font-size:calc(40px - 2px)}
+body.detail-type.about-editorial .career-role h3{font-size:calc(22px - 2px)}
+body.detail-type.about-editorial .career-connect h2{font-size:calc(35px - 2px)}
+body.detail-type.about-editorial .career-connect p{font-size:calc(15px - 2px)}

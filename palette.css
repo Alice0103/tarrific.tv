@@ -60,3 +60,8 @@ body .industry-flow .flow-metrics{background:var(--brand-ice)}
 body .industry-flow .industry-proof:not(.trial-example),body .real-cases article,body .real-cases article+article{background:linear-gradient(125deg,#e2efff,#f2f7ff)}
 body .real-cases article+article{background:#eef2fc}
 body .industry-flow .industry-contact .btn{color:var(--brand-mid)}
+
+@media(min-width:711px){
+ body>header.dark>nav{position:relative}
+ body>header.dark>nav>.navlinks{position:absolute;left:50%;transform:translateX(-50%);justify-content:center;gap:clamp(28px,3.5vw,50px);font-size:16px;width:auto}
+}
