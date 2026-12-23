@@ -12,7 +12,7 @@
 <script defer="" src="landscape-game.js?v=2"></script>
 <script defer="" src="ui.js?v=2"></script>
 <link href="show.css?v=landscape-2" rel="stylesheet"/>
-<link href="footer.css?v=blue26" rel="stylesheet"/><link href="blue-home.css?v=blue26" rel="stylesheet"/><link href="palette.css?v=blue26" rel="stylesheet"/><link href="feedback-home.css?v=genre-hover-7" rel="stylesheet"/></head>
+<link href="footer.css?v=blue26" rel="stylesheet"/><link href="blue-home.css?v=blue26" rel="stylesheet"/><link href="palette.css?v=blue26" rel="stylesheet"/><link href="feedback-home.css?v=markets-8" rel="stylesheet"/></head>
 <body>
 <header class="shell top">
 <a aria-label="Tarrific home" class="wordmark official-brand" href="./"><img alt="Tarrific.tv" src="assets/brand.png"/></a>
@@ -38,7 +38,25 @@
 <div class="transport"><button class="toggle">Pause</button><button class="restart">↺ Replay</button><small>Simulated experience</small></div></div></div>
 </section>
 <section class="shell matching" id="targeting"><div><p class="eyebrow">Targeting</p><h2>Match your ads to the genre, language and <em>story moment</em></h2><p>Viewing context becomes targetable signal, so your offer reaches the right viewer at the right point in the story.</p>
-<div class="market-panel"><h3>Language and market</h3><strong>200+ markets</strong><img src="media/target-markets.png?v=global-2" alt="World map with sweeping connection arcs" loading="lazy"></div></div>
+<div class="market-panel"><h3>Language and market</h3><strong>200+ markets</strong><div class="market-art" aria-hidden="true">
+  <img src="media/target-markets.png?v=dots-3" alt="" loading="lazy" width="1080" height="450">
+  <svg viewBox="0 0 1080 450" fill="none">
+    <g class="market-links">
+      <path id="atlantic" d="M215 150 Q390 -48 562 120"/>
+      <path id="south" d="M396 335 Q328 123 215 150"/>
+      <path id="crossing" d="M396 335 Q440 95 562 120"/>
+      <path id="equator" d="M396 335 Q544 173 621 349"/>
+      <path id="east" d="M562 120 Q696 70 770 207"/>
+      <path id="ocean" d="M621 349 Q752 153 855 268"/>
+      <path id="pacific" d="M990 366 Q936 232 855 268"/>
+      <path id="coast" d="M562 120 Q655 174 621 349"/>
+    </g>
+    <g class="market-trails">
+      <use href="#atlantic"/><use href="#crossing"/><use href="#east"/>
+      <use href="#ocean"/><use href="#south"/><use href="#pacific"/>
+    </g>
+  </svg>
+</div></div></div>
 <div class="genre-panel"><h3>Genre</h3><div class="genre-triptych"><figure><img loading="lazy" src="media/drama-0.webp" alt="A couple at a formal evening reception"><figcaption>CEO romance</figcaption></figure><figure><img loading="lazy" src="media/drama-1.webp" alt="A woman running through a dark city"><figcaption>Revenge</figcaption></figure><figure><img loading="lazy" src="media/drama-5.webp" alt="A wolf beneath a winter moon"><figcaption>Werewolf</figcaption></figure><figure><img loading="lazy" src="media/drama-8.webp" alt="A joyful couple at a family celebration"><figcaption>Family drama</figcaption></figure><figure><img loading="lazy" src="media/drama-2.webp" alt="A queen wearing an ornate crown and crimson robes"><figcaption>Fantasy</figcaption></figure><figure><img loading="lazy" src="media/drama-7.webp" alt="A mysterious man in a hat on a rain-soaked street"><figcaption>Hidden identity</figcaption></figure></div><p>Match the genre to the offer. CEO romance for beauty. Family drama for home.</p></div></section>
 <section aria-labelledby="dsp-heading" class="shell dsp-comparison" id="why"><div class="wrap">
 <div class="qb">“Why you, and not my current DSP?”</div>
