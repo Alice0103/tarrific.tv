@@ -16,16 +16,22 @@ const formats=[
  ['reward','Return and claim coins','Illustration · return to Rewards and claim a daily reward.',4],
  ['unlock','Keep watching','Illustration · use the reward to unlock an episode.',4]]],
  ['laptop','Desktop browser','From a video ad to a website.',[
- ['episode','Watch in a browser','A short drama plays on a laptop.',3],
+ ['episode','Watch in a browser','Watch a short drama and choose an episode in the browser.',8],
  ['ad','See the video ad','A display panel invites the viewer to try OrbitTail.',8],
  ['site','Visit the landing page','The ad opens the game’s website.',3],
  ['joined','Sign up on the web','A visitor joins the playtest from the browser.',4]]],
  ['tv','Connected TV · Concept','Three ways to reach TV viewers.',[
- ['launch','App launch','A full-screen ad appears as the streaming app opens.',5],
  ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',6],
- ['break','Between episodes','A video ad plays after one episode ends and before the next begins.',14]]]
+ ['break','Between episodes','A video ad plays after one episode ends and before the next begins.',14],
+ ['launch','App launch','A full-screen ad appears as the streaming app opens.',5]]]
 ]
 let channel=0,index=0,elapsed=0,manual=false,visible=false,last=performance.now()
+let webEpisode=1
+function browserPlayer(advertising){
+ const video=advertising?'orbit':webEpisode%2?'a1':'a2'
+ const episodes=Array.from({length:18},(_,i)=>'<button type="button" data-episode="'+(i+1)+'" aria-label="Play episode '+(i+1)+'" aria-pressed="'+(webEpisode===i+1)+'">'+(i+1)+'</button>').join('')
+ return '<div class="browser-watch"><header><span>SHORT DRAMA</span><small>Series / Episode '+webEpisode+'</small></header><div class="browser-watch-layout"><div class="browser-video">'+clip(video,'drama')+'<span class="browser-caption">'+(advertising?'Sponsored · OrbitTail':'Episode '+webEpisode)+'</span></div><aside class="browser-episodes"><h4>Episodes</h4><small>Season 1</small><div>'+episodes+'</div></aside></div><footer>'+(advertising?'<span>OrbitTail · Catch stars. Explore the galaxy.</span><button type="button" data-visit-site>Visit website ↗</button>':'<span>Now playing · Episode '+webEpisode+'</span>')+'</footer></div>'
+}
 const fox='<img class="mascot" src="media/fox.png" alt="">'
 const clip=(name,cl='')=>'<video class="'+cl+'" muted playsinline loop preload="auto" src="media/'+name+'.mp4"></video>'
 const panel=(title,copy,cta)=>'<div class="sheet">'+fox+'<strong>'+title+'</strong><span>'+copy+'</span><b>'+cta+'</b></div>'
@@ -54,6 +60,7 @@ function render(){
  if(scene==='launch')html='<div class="tv-splash"><span>Sponsored</span><strong>ORBITTAIL</strong><p>Catch stars. Explore the galaxy.</p><i></i></div>'
  if(scene==='tvhome')html='<div class="tv-menu"><header><span>▶ DRAMA</span> <em>Home</em> Series　 My List　 Search</header><div class="tv-feature"><small>Sponsored</small><strong>ORBITTAIL</strong><span>Explore the galaxy　›</span></div><p>Continue watching</p><div class="tv-shelf">'+['b1','a1','c1','d1'].map((n,i)=>'<div><img src="media/hero/'+n+'.jpg" alt=""><span>Episode 0'+(i+1)+'</span></div>').join('')+'</div></div>'
  if(scene==='break')html=tvMoment('end')
+ if(kind==='laptop'&&(scene==='episode'||scene==='ad'))html=browserPlayer(scene==='ad')
  screen.innerHTML='<div class="take '+scene+'">'+html+'</div>'
  root.querySelectorAll('.sequence button').forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
  elapsed=0;last=performance.now();sync()
@@ -65,7 +72,7 @@ function sync(){
  $('.toggle').textContent=manual?'▶ Play':'Ⅱ Pause'
 }
 function choose(n){
- channel=n;index=0;manual=false
+ channel=n;index=0;manual=false;webEpisode=1
  const [kind,name,title,rows]=formats[n]
  channels.forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
  $('.hardware').className='hardware '+kind
@@ -77,10 +84,16 @@ function choose(n){
 channels.forEach((el,i)=>el.onclick=()=>choose(i))
 $('.toggle').onclick=()=>{manual=!manual;sync()}
 $('.restart').onclick=()=>choose(channel)
-$('.display').onclick=()=>{index=(index+1)%formats[channel][3].length;manual=false;render()}
+$('.display').onclick=event=>{
+ const episode=event.target.closest('[data-episode]')
+ if(episode){webEpisode=Number(episode.dataset.episode);index=0;manual=false;render();return}
+ if(event.target.closest('[data-visit-site]')){index=2;manual=false;render();return}
+ if(event.target.closest('.browser-watch'))return
+ index=(index+1)%formats[channel][3].length;manual=false;render()
+}
 const preview=new URLSearchParams(location.search).get('preview')
 choose(preview==='offerwall'?1:preview==='ctv'||preview==='ctv-qr'?3:0)
-if(preview==='ctv-qr'){index=2;render();elapsed=3100;$('.take').innerHTML=tvMoment('spot');manual=true;sync()}
+if(preview==='ctv-qr'){index=1;render();elapsed=3100;$('.take').innerHTML=tvMoment('spot');manual=true;sync()}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('.theater'))
 document.addEventListener('visibilitychange',sync)
 setInterval(()=>{
@@ -88,7 +101,7 @@ setInterval(()=>{
  if(!visible||manual||document.hidden)return
  const rows=formats[channel][3]
  elapsed+=delta
- if(channel===3&&index===2){
+ if(channel===3&&formats[channel][3][index][0]==='break'){
   const phase=elapsed<3000?'end':elapsed<11000?'spot':'next'
   if($('.take [data-phase]').dataset.phase!==phase){$('.take').innerHTML=tvMoment(phase);sync()}
   if(phase==='spot')$('#tv-time').textContent=Math.ceil((11000-elapsed)/1000)
