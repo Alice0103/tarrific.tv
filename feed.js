@@ -2,28 +2,28 @@
 const root=document.querySelector('#experience'), $=s=>root.querySelector(s)
 const channels=[...root.querySelectorAll('.channels button')]
 const formats=[
- ['phone','Mobile app','From episode to install.',[
+ ['phone','Mobile app','From an episode to the app store',[
  ['episode','Watch a short drama','The viewer reaches the end of an episode.',3],
  ['swipe','Swipe to continue','Another episode starts in the feed.',3],
  ['ad','See the in-feed ad','OrbitTail appears as a sponsored video.',8],
- ['store','Visit the app store','The viewer taps Play Free to get the game.',4]]],
- ['phone','Mobile app · Offerwall','Discover a game. Earn viewing time.',[
- ['library','Open the drama app','Browse Scenelet’s stories, then open Rewards.',3],
- ['offers','Find Apps and Games','Explore Apps & games in Scenelet and choose OrbitTail.',5],
- ['offer-detail','Review the reward rules','Review the mission, viewing reward and Download Now.',6],
+ ['store','Visit the app store','Tap Play Free to open the game’s store listing.',4]]],
+ ['phone','Mobile app · Offerwall','Earn coins to unlock an episode',[
+ ['library','Open the drama app','Choose Rewards in the Scenelet app.',3],
+ ['offers','Choose a game','Select OrbitTail under Apps & games.',5],
+ ['offer-detail','Review the reward rules','Collect 100 coins in OrbitTail to earn 50 coins in Scenelet.',6],
  ['install','Download the game','Continue to the store to install OrbitTail.',3],
- ['task','Complete the game task','Illustration · collect 100 in-game coins.',5],
- ['reward','Return and claim coins','Illustration · return to Scenelet and claim the viewing coins.',4],
- ['unlock','Keep watching','Illustration · use the reward to unlock an episode.',4]]],
- ['laptop','Desktop browser','From short drama to gameplay.',[
- ['episode','Watch in a browser','Watch a short drama and choose an episode in the browser.',3],
- ['ad','See the video ad','A display panel invites the viewer to try OrbitTail.',3],
- ['download','Visit the landing page','Download OrbitTail from the game’s website.',4],
- ['gameplay','Play the game','The viewer opens the game and starts playing.',4]]],
- ['tv','Connected TV · Concept','From TV discovery to mobile play.',[
- ['tvhome','Home screen','A sponsored banner sits above the drama recommendations.',3],
- ['download','Download on your phone','The TV ad tells viewers to search for OrbitTail in their phone’s app store.',3],
- ['gameplay','Play on your phone','After downloading, viewers open OrbitTail on their phone and start playing.',4]]]
+ ['task','Complete the game task','Play OrbitTail and collect 100 coins.',5],
+ ['reward','Return and claim coins','Return to Scenelet to claim your 50 coins.',4],
+ ['unlock','Keep watching','Spend your coins to unlock the next episode.',4]]],
+ ['laptop','Desktop browser','From a web ad to the game',[
+ ['episode','Watch in a browser','Select an episode from the list beside the player.',3],
+ ['ad','See the video ad','An OrbitTail video plays in the episode player.',3],
+ ['download','Visit the game website','Download OrbitTail from the game’s website.',4],
+ ['gameplay','Play the game','Open OrbitTail and start collecting stars.',4]]],
+ ['tv','Connected TV · Concept','See it on TV. Play on your phone.',[
+ ['tvhome','Home screen','An OrbitTail ad appears above the recommended shows.',3],
+ ['download','Download on your phone','Search for OrbitTail in your phone’s app store and download it.',3],
+ ['gameplay','Play on your phone','Open the game on your phone and start collecting stars.',4]]]
 ]
 let channel=0,index=0,elapsed=0,manual=false,visible=false,last=performance.now()
 let webEpisode=1
@@ -32,7 +32,7 @@ function browserPlayer(advertising){
  const episodes=Array.from({length:18},(_,i)=>'<button type="button" data-episode="'+(i+1)+'" aria-label="Play episode '+(i+1)+'" aria-pressed="'+(webEpisode===i+1)+'">'+(i+1)+'</button>').join('')
  return '<div class="browser-watch"><header><span>scenelet</span><small>Series / Episode '+webEpisode+'</small></header><div class="browser-watch-layout"><div class="browser-video">'+(advertising?landscapeGame():clip(video,'drama'))+'<span class="browser-caption">'+(advertising?'Sponsored · OrbitTail':'Episode '+webEpisode)+'</span></div><aside class="browser-episodes"><h4>Episodes</h4><small>Season 1</small><div>'+episodes+'</div></aside></div><footer>'+(advertising?'<span>OrbitTail · Catch stars. Explore the galaxy.</span><button type="button" data-visit-site>Visit website ↗</button>':'<span>Now playing · Episode '+webEpisode+'</span>')+'</footer></div>'
 }
-function landscapeGame(){return '<div class="orbit-landscape"><canvas aria-label="OrbitTail landscape gameplay animation"></canvas></div>'}
+function landscapeGame(){return '<div class="orbit-landscape"><canvas aria-label="OrbitTail gameplay demo"></canvas></div>'}
 function downloadScreen(isTV=false){
  if(isTV)return '<div class="orbit-download ctv-mobile-cta"><div><small>ORBITTAIL · MOBILE GAME</small><h4>Get OrbitTail<br>on your phone.</h4><ol><li>Open your phone’s app store.</li><li>Search for “OrbitTail”.</li><li>Download and start playing.</li></ol></div><img src="media/fox.png" alt="OrbitTail fox companion"></div>'
  return '<div class="orbit-download"><div><small>ORBITTAIL</small><h4>Your next adventure awaits.</h4><p>Catch stars. Explore the galaxy.</p><button type="button" data-play-game>↓ Download</button></div><img src="media/fox.png" alt="OrbitTail fox companion"></div>'
@@ -57,13 +57,13 @@ function dramaLibrary(){
  return '<div class="scenelet scenelet-library">'+sceneletHeader('Discover')+'<div class="scenelet-page"><div class="scenelet-intro"><small>YOUR NEXT LITTLE OBSESSION</small><h4>A story for every mood.</h4></div><div class="scenelet-tabs"><span>For you</span><span>Romance</span><span>Drama</span></div><div class="scenelet-posters">'+dramaTitles.map((title,i)=>'<div><img src="media/drama-'+i+'.webp" alt="'+title+'"><span>'+title+'</span></div>').join('')+'</div></div>'+sceneletNav('library')+'</div>'
 }
 function dramaRewards(){
- return '<div class="scenelet scenelet-rewards">'+sceneletHeader('Rewards')+'<div class="scenelet-page"><div class="scenelet-intro"><small>MORE STORIES, ON YOU</small><h4>A little play.<br>More to watch.</h4><p>Try a game. Earn coins for your next episode.</p></div><div class="scenelet-wallet"><span>Your balance</span><strong>0 <small>coins</small></strong><span>Ready for your next chapter</span></div><div class="scenelet-section"><h4>Apps & games</h4><span>Selected for you</span></div><button type="button" data-drama-scene="offer-detail" class="scenelet-offer"><div class="scenelet-offer-art"><img src="media/fox.png" alt="OrbitTail fox"><span>ARCADE ADVENTURE</span></div><div class="scenelet-offer-copy"><div><h4>OrbitTail</h4><span>Play a little. Explore a galaxy.</span></div><strong>+50 coins</strong><span class="scenelet-offer-link">See the task</span></div></button><p class="scenelet-footnote">Illustrated offer · Fictional app and game</p></div>'+sceneletNav('offers')+'</div>'
+ return '<div class="scenelet scenelet-rewards">'+sceneletHeader('Rewards')+'<div class="scenelet-page"><div class="scenelet-intro"><small>SCENELET REWARDS</small><h4>Play a game.<br>Unlock a story.</h4><p>Try a game. Earn coins for your next episode.</p></div><div class="scenelet-wallet"><span>Your balance</span><strong>0 <small>coins</small></strong><span>Use coins to unlock episodes</span></div><div class="scenelet-section"><h4>Apps & games</h4><span>Selected for you</span></div><button type="button" data-drama-scene="offer-detail" class="scenelet-offer"><div class="scenelet-offer-art"><img src="media/fox.png" alt="OrbitTail fox"><span>ARCADE ADVENTURE</span></div><div class="scenelet-offer-copy"><div><h4>OrbitTail</h4><span>Collect stars across the galaxy.</span></div><strong>+50 coins</strong><span class="scenelet-offer-link">See the task</span></div></button><p class="scenelet-footnote">Demo offer · Fictional app and game</p></div>'+sceneletNav('offers')+'</div>'
 }
 function dramaOffer(){
- return '<div class="scenelet scenelet-offer-detail">'+sceneletHeader('',true)+'<div class="scenelet-page"><button type="button" class="scenelet-back" data-drama-scene="offers">Back to rewards</button><div class="scenelet-game-title"><img src="media/fox.png" alt="OrbitTail fox"><div><small>YOUR NEXT ADVENTURE</small><h4>OrbitTail</h4><p>Collect stars. Keep exploring.</p></div></div><div class="scenelet-earn"><span>Today’s viewing reward</span><strong>+50 <small>coins</small></strong></div><h4 class="scenelet-how">Three steps to more stories</h4><ol class="scenelet-rules"><li><span>1</span><div><strong>Get the game</strong><p>Download OrbitTail from this offer.</p></div></li><li><span>2</span><div><strong>Complete the mission</strong><p>Collect 100 in-game coins.</p></div></li><li><span>3</span><div><strong>Come back for your reward</strong><p>Claim 50 viewing coins in Scenelet.</p></div></li></ol><p class="scenelet-footnote">Illustrated task and reward</p></div><div class="scenelet-bottom"><button type="button" data-drama-scene="install">Download Now</button><span>Continue to the app store</span></div></div>'
+ return '<div class="scenelet scenelet-offer-detail">'+sceneletHeader('',true)+'<div class="scenelet-page"><button type="button" class="scenelet-back" data-drama-scene="offers">Back to rewards</button><div class="scenelet-game-title"><img src="media/fox.png" alt="OrbitTail fox"><div><small>YOUR NEXT ADVENTURE</small><h4>OrbitTail</h4><p>Collect stars. Keep exploring.</p></div></div><div class="scenelet-earn"><span>Today’s viewing reward</span><strong>+50 <small>coins</small></strong></div><h4 class="scenelet-how">Three steps to more stories</h4><ol class="scenelet-rules"><li><span>1</span><div><strong>Get the game</strong><p>Download OrbitTail from this offer.</p></div></li><li><span>2</span><div><strong>Complete the mission</strong><p>Collect 100 in-game coins.</p></div></li><li><span>3</span><div><strong>Come back for your reward</strong><p>Claim 50 viewing coins in Scenelet.</p></div></li></ol><p class="scenelet-footnote">Demo only · No real rewards</p></div><div class="scenelet-bottom"><button type="button" data-drama-scene="install">Download Now</button><span>Continue to the app store</span></div></div>'
 }
 function dramaReward(){
- return '<div class="scenelet scenelet-claim">'+sceneletHeader('Rewards')+'<div class="scenelet-claim-body"><div class="scenelet-reward-symbol">✧</div><small>MISSION COMPLETE</small><h4>Your next chapter<br>is waiting.</h4><strong>+50 <span>coins</span></strong><p>You played. Now keep the story going.</p><button type="button" data-drama-scene="unlock">Claim reward</button><span>Illustrated reward flow</span></div></div>'
+ return '<div class="scenelet scenelet-claim">'+sceneletHeader('Rewards')+'<div class="scenelet-claim-body"><div class="scenelet-reward-symbol">✧</div><small>MISSION COMPLETE</small><h4>Your next chapter<br>is waiting.</h4><strong>+50 <span>coins</span></strong><p>Use your coins to unlock the next episode.</p><button type="button" data-drama-scene="unlock">Claim reward</button><span>Demo reward</span></div></div>'
 }
 function dramaPlayer(video,episode,unlocked){
  return '<div class="scenelet scenelet-player">'+video+sceneletHeader('Now watching')+'<div class="scenelet-player-copy"><span>EPISODE '+episode+'</span><h4>The Hidden Heir</h4><p>A secret changes everything.</p><div class="scenelet-watch-progress"><i></i></div><small>Swipe for the next chapter</small></div>'+(unlocked?'<div class="scenelet-unlocked">Reward claimed · Episode unlocked</div>':'')+'</div>'

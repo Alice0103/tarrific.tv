@@ -1,8 +1,8 @@
 const orderSteps = [
-  { title:'Click', copy:'Viewers click from the episode straight to your landing page or web store.', label:'Explore Web', href:'../../app-web/web/' },
-  { title:'Product page', copy:'Magalu’s web store runs on the same buy as its app campaign: viewers click straight through to product pages, with the same traffic-quality controls in place.', label:'Read the Magalu case', href:'../../cases/magalu/' },
-  { title:'Purchase', copy:'Set a ROAS or cost-per-purchase target. Installs and clicks are inputs, not goals.', label:'Choose a route to purchase', href:'#routes' },
-  { title:'Repeat', copy:'The e-commerce solution tracks repeat purchase as a guardrail alongside first order as the primary event.', label:'Explore E-commerce', href:'../../solutions/commerce/' }
+  { title:'Click', copy:'A viewer clicks an ad during an episode and lands on your website.', label:'Explore web campaigns', href:'../../app-web/web/' },
+  { title:'Product page', copy:'Magalu sends shoppers directly to the featured product online. The same checks for invalid traffic apply to its app and web ads.', label:'View the Magalu case study', href:'../../cases/magalu/' },
+  { title:'Purchase', copy:'Choose how much to spend per order or how much revenue you want to earn for each dollar of ad spend.', label:'Choose a route to purchase', href:'#routes' },
+  { title:'Repeat', copy:'Track how many first-time customers order again to see whether your ads attract returning buyers.', label:'Explore retail campaigns', href:'../../solutions/commerce/' }
 ];
 const targets = [...document.querySelectorAll('[data-order-step]')];
 const detail = document.querySelector('#order-step-detail');
