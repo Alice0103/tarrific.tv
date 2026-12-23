@@ -16,6 +16,9 @@
  --brand-feature:radial-gradient(ellipse at 24% 60%,#2858a4,transparent 56%),linear-gradient(130deg,var(--brand-deep),#101d40);
 }
 body>header.dark{z-index:200}
+body>header:has(.solution-detail)>section.solution-detail{padding-bottom:38px}
+body>header:has(.order-hero)>section.order-hero{padding-bottom:38px}
+@media(max-width:700px){body>header:has(.solution-detail)>section.solution-detail,body>header:has(.order-hero)>section.order-hero{padding-bottom:26px}}
 body>header.dark>nav{padding-right:170px}
 body>header.dark>nav>a.btn{
  position:fixed;
