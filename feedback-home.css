@@ -34,21 +34,31 @@
 #targeting{align-items:center}
 .market-panel{margin-top:24px;position:relative;border:1px solid #d4e2f3;border-radius:16px;background:#f0f6fe;padding:18px 20px;isolation:isolate;overflow:hidden}
 .market-panel h3,.genre-panel h3{font-size:18px;margin:0 0 8px;color:#202e55}
-.market-panel strong{display:block;font-size:clamp(25px,3vw,38px);color:#24439a}
-.market-art{position:relative;margin-top:6px}
-.market-art img,.market-art svg{display:block;width:100%;height:auto}
-.market-art svg{position:absolute;inset:0}
-.market-links{stroke:#5579cc;stroke-width:2;opacity:.7}
-.market-trails{stroke:#284ae0;stroke-width:8;stroke-linecap:round;stroke-dasharray:2 800}
-@media (prefers-reduced-motion:no-preference){
-  .market-trails use{animation:market-flow 8s linear infinite}
-  .market-trails use:nth-child(2){animation-delay:-4s}
-  .market-trails use:nth-child(3){animation-delay:-1s}
-  .market-trails use:nth-child(4){animation-delay:-6s}
-  .market-trails use:nth-child(5){animation-delay:-2s}
-  .market-trails use:nth-child(6){animation-delay:-5s}
+.market-panel strong{display:block;color:#23458e;font-size:clamp(20px,2vw,28px);letter-spacing:-.035em}
+.market-panel strong span{font-size:clamp(44px,4.5vw,64px);line-height:1.1;letter-spacing:-.065em;color:#2456c5}
+.market-art{position:relative;margin-top:8px}
+.market-art img{display:block;width:100%;height:auto}
+.market-art::before,.market-art::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  mask:url("media/target-markets.png?v=dots-3") center / 100% 100% no-repeat;
 }
-@keyframes market-flow{from{stroke-dashoffset:10}to{stroke-dashoffset:-792}}
+.market-art::before{
+  background:radial-gradient(ellipse at 23% 31%,#1951db,transparent 24%),
+    radial-gradient(ellipse at 54% 52%,#4b44df,transparent 27%),
+    radial-gradient(ellipse at 89% 75%,#1667db,transparent 22%);
+}
+.market-art::after{
+  background:radial-gradient(ellipse at 34% 68%,#4c42dc,transparent 25%),
+    radial-gradient(ellipse at 53% 23%,#1155ce,transparent 25%),
+    radial-gradient(ellipse at 78% 40%,#2355ce,transparent 26%);
+}
+@media (prefers-reduced-motion:no-preference){
+  .market-art::before,.market-art::after{animation:market-glow 4s ease-in-out infinite alternate}
+  .market-art::after{animation-delay:-4s}
+}
+@keyframes market-glow{from{opacity:.28}to{opacity:1}}
 .genre-triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .genre-triptych figure{position:relative;overflow:hidden;margin:0;border-radius:12px;background:#182341;transform:none;box-shadow:0 4px 12px #18234110;transition:transform .28s ease,box-shadow .28s ease}
 .genre-triptych img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
