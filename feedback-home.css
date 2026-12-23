@@ -70,3 +70,6 @@
 }
 @media (max-width:600px){.genre-triptych{gap:14px}}
 @media (prefers-reduced-motion:reduce){.genre-triptych figure{transition:none}}
+
+@media (min-width:711px){.top nav{position:absolute;left:50%;transform:translateX(-50%);padding-right:0}}
+@media (max-width:710px){.top nav{margin-top:6px}}
